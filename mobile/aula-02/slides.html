@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 02 · JavaScript 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body class="v-body">
+<header class="v-topo">
+  <a class="v-voltar" href="./"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg><span>Aula 02</span></a>
+  <p class="v-nome">JavaScript 1<span id="v-sec"></span></p>
+  <button class="v-btn" type="button" id="v-tela" aria-label="Tela cheia" title="Tela cheia (F)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+<div class="v-palco" id="v-palco"><div class="v-deck" id="v-deck">
+<section id="cover" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">let nome = 'Ana';</p><p class="paper-code">let idade = 17;</p><p class="paper-label">AULA</p><p class="paper-num" style="margin-top:4px">02</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<div class="tape tape-r" style="left:1620px;top:800px;width:220px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-cover"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-cover)"/></svg>
+<div style="display:flex;flex-direction:column;gap:28px;width:1060px">
+<p class="cv-kicker">Aula 02 · Programação para Dispositivos Móveis</p>
+<h1 class="cv-title">JavaScript 1</h1>
+<p class="cv-sub">Primeiro app no celular, variáveis, tipos, operadores e decisões</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;width:1060px"><p class="chip bg-cyan chip-w">Primeiro app</p><p class="chip bg-violet chip-w">Variáveis</p><p class="chip bg-pink chip-w">Tipos</p><p class="chip bg-orange chip-w">Operadores</p><p class="chip bg-green chip-d">Decisões</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div></div>
+
+</section>
+
+<section id="objetivos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-objetivos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-objetivos)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aula 02 · objetivos</p><h2 class="title">O que você vai saber ao final da aula</h2></div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">Abrir um app seu no celular com o Snack e o Expo Go.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt">Guardar valores em variáveis com let e const.</p></div>
+<div class="nrow"><div class="badge bg-pink"><p class="bn">3</p></div><p class="txt">Reconhecer os tipos number, string e boolean.</p></div>
+<div class="nrow"><div class="badge bg-orange"><p class="bn">4</p></div><p class="txt">Fazer contas e comparações.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">5</p></div><p class="txt">Montar frases com template strings.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">6</p></div><p class="txt">Fazer o programa decidir com if e else.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">02</p></div>
+
+</section>
+
+<section id="diagnostico">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-diagnostico"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-diagnostico)"/></svg>
+<div class="head"><p class="kicker t-cyan">Antes de começar · 10 minutos</p><h2 class="title">Diagnóstico: o que você lembra de lógica?</h2></div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<div style="display:grid;grid-template-columns:538px 538px 538px;gap:22px 24px;width:1664px"><div class="card bl-violet" style="padding:18px 24px"><div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">1</p></div><p class="sub">A ← 7<br>B ← A + 3<br>A ← 2<br>Quanto valem A e B no final?</p></div></div><div class="card bl-orange" style="padding:18px 24px"><div class="nrow" style="align-items:flex-start"><div class="badge bg-orange"><p class="bn">2</p></div><p class="sub">17 dividido por 5: qual é o resultado inteiro e qual é o resto?</p></div></div><div class="card bl-violet" style="padding:18px 24px"><div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">3</p></div><p class="sub">X ← 4<br>X ← X * 2<br>X ← X + 1<br>Quanto vale X?</p></div></div><div class="card bl-green" style="padding:18px 24px"><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">4</p></div><p class="sub">SE nota &gt;= 6 ENTÃO “Aprovado”<br>SENÃO “Recuperação”<br>O que aparece com nota 5,5?</p></div></div><div class="card bl-pink" style="padding:18px 24px"><div class="nrow" style="align-items:flex-start"><div class="badge bg-pink"><p class="bn">5</p></div><p class="sub">PARA i DE 1 ATÉ 3 FAÇA<br>&nbsp;&nbsp;escreva i<br>O que aparece?</p></div></div>
+<div class="card bl-cyan" style=""><p class="h3">Como funciona</p><p class="sub">Na folha, sozinho, sem consulta.</p><p class="sub">Não vale nota: serve para montar as duplas.</p></div></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">03</p></div>
+
+</section>
+
+<section id="kit">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-kit"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-kit)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aula 02 · kit de códigos</p><h2 class="title">Deu erro? Tem código pronto</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:18px;width:1000px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">Código 1: primeiro app no celular</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt">Código 2: variáveis e console.log</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="txt">Código 3: frase na tela com crase</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">4</p></div><p class="txt">Código 4: média com if e else</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-cyan" style=""><p class="h3">Como usar</p><p class="sub">1. Abra o kit da aula (link no grupo da turma).</p><p class="sub">2. Copie o código da etapa.</p><p class="sub">3. Apague o App.js e cole.</p><p class="sub">4. Siga a aula. Depois compare com o seu.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Usar o código pronto não é colar na prova: é para ninguém ficar para trás.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">04</p></div>
+
+</section>
+
+<section id="sec1" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec1)"/></svg>
+<p class="kicker tl-cyan">Parte 01</p>
+<p class="wordmark tl-cyan">expo go</p>
+<h2 class="div-title">Primeiro app no celular</h2>
+<p class="div-sub">40 minutos para cada um ver o próprio app rodando.</p>
+
+</section>
+
+<section id="passo1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo1)"/></svg>
+<div class="head"><p class="kicker t-cyan">Primeiro app · passo 1</p><h2 class="title">Instale o Expo Go</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<img class="shot" src="img/expo-go-lista.png" alt="Trecho da página expo.dev/go com o título Expo Go, o seletor SDK 58 (latest) e os botões Install para Android, iOS, Android Emulator e iOS Simulator" style="width:612px;height:600px">
+<div style="display:flex;flex-direction:column;gap:28px;width:1004px">
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">No celular, abra expo.dev/go.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt"><b>Android:</b> toque em Install, na linha Android.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="txt"><b>iPhone:</b> toque em Install, na linha iOS (App Store).</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">4</p></div><p class="txt">No iPhone, crie também uma conta Expo grátis em expo.dev/signup.</p></div>
+<p class="src">Tela real de expo.dev/go, dezembro de 2026.</p>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">06</p></div>
+
+</section>
+
+<section id="passo2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo2)"/></svg>
+<div class="head"><p class="kicker t-cyan">Primeiro app · passo 2</p><h2 class="title">Abra o Snack no computador</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<img class="shot" src="img/snack-inicial-zoom.png" alt="Snack com o editor de código do arquivo App.js à esquerda e a pré-visualização do app à direita, com as abas My Device, Android, iOS e Web" style="width:945px;height:600px">
+<div style="display:flex;flex-direction:column;gap:24px;width:671px">
+<p class="txt">No navegador, acesse <b>snack.expo.dev</b>. Não precisa instalar nada.</p>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="sub"><b>Editor</b>, no meio: o código do app (App.js).</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub"><b>Pré-visualização</b>, à direita: abas My Device, Android, iOS e Web.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="sub"><b>Rodapé</b>: erros, versão do Expo e aparelhos conectados.</p></div>
+<p class="src">Tela real do Snack, dezembro de 2026.</p>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">07</p></div>
+
+</section>
+
+<section id="passo3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo3)"/></svg>
+<div class="head"><p class="kicker t-cyan">Primeiro app · passo 3</p><h2 class="title">Leia o QR code</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<img class="shot" src="img/snack-qrcode-zoom.png" alt="Aba My Device do Snack com o texto Download Expo Go and scan the QR code to get started e o QR code" style="width:450px;height:600px">
+<div style="display:flex;flex-direction:column;gap:28px;width:1166px">
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">No Snack, clique em <b>My Device</b>.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt"><b>Android:</b> abra o Expo Go e toque em <b>Scan QR code</b>.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="txt"><b>iPhone:</b> entre com a mesma conta Expo no Snack (<b>Log in</b>) e no Expo Go. Depois leia o QR code com a câmera do iPhone.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">4</p></div><p class="txt">O app abre e o celular aparece em Connected devices.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">08</p></div>
+
+</section>
+
+<section id="passo4">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo4"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo4)"/></svg>
+<div class="head"><p class="kicker t-cyan">Primeiro app · passo 4</p><h2 class="title">Mude o texto e olhe o celular</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:920px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">import</span> { Text, View } <span class="kw">from</span> <span class="st">'react-native'</span>;</p><p class="ln">&nbsp;</p><p class="ln"><span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> App() {</p><p class="ln">&nbsp;&nbsp;<span class="kw">return</span> (</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">View</span> style={{ padding: <span class="nu">40</span> }}&gt;</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;Olá, Humaitá!<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;/</span><span class="va">View</span>&gt;</p><p class="ln">&nbsp;&nbsp;);</p><p class="ln">}</p></div></div>
+<div style="display:flex;flex-direction:column;gap:28px;width:696px">
+<div class="console" style="width:696px"><p class="clabel tl-cyan">▶ Na tela do celular</p><p class="cout">Olá, Humaitá!</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="sub">Apague o código do Snack e digite este.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub">Troque “Humaitá” pelo seu nome.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="sub">Espere 2 segundos: o celular atualiza sozinho.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">09</p></div>
+
+</section>
+
+<section id="erro">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-erro"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-erro)"/></svg>
+<div class="head"><p class="kicker t-cyan">Primeiro app · erros</p><h2 class="title">Deu tela vermelha? Calma</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:28px;width:760px">
+<img class="shot" src="img/snack-erro-zoom.png" alt="Tela vermelha de erro do Snack com a mensagem No default export of App.js to render" style="width:760px;height:529px">
+</div>
+<div style="display:flex;flex-direction:column;gap:28px;width:856px">
+<img class="shot" src="img/snack-erro-rodape.png" alt="Rodapé vermelho do Snack com a mesma mensagem de erro" style="width:600px;height:52px">
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="sub">Leia a primeira linha: ela diz o problema.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub">Os números (linha:coluna) mostram onde está.</p></div>
+<div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="sub">Ctrl+Z desfaz a última mudança.</p></div>
+<p class="src">Erro real: editor vazio, sem a função App.</p>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">10</p></div>
+
+</section>
+
+<section id="pausa1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa1)"/></svg>
+<div class="head"><p class="kicker t-cyan">Pausa · todo mundo junto</p><h2 class="title">Seu app está no celular?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">O Snack aberto no computador.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">O app aberto no Expo Go, ou na aba Web do Snack.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">Seu nome aparecendo na tela.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 1</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-cyan">11</p></div>
+
+</section>
+
+<section id="sec2" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec2)"/></svg>
+<p class="kicker tl-violet">Parte 02</p>
+<p class="wordmark tl-violet">let x = 1;</p>
+<h2 class="div-title">Variáveis</h2>
+<p class="div-sub">Caixinhas com nome para guardar valores.</p>
+
+</section>
+
+<section id="js">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-js"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-js)"/></svg>
+<div class="head"><p class="kicker t-violet">JavaScript · o que é</p><h2 class="title">A linguagem por trás do React Native</h2></div>
+<div style="display:flex;flex-direction:column;gap:26px">
+<div class="nrow"><div class="badge bg-violet"><p class="bn">1</p></div><p class="txt">É a linguagem que o React Native usa.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt">Roda no navegador, no celular e até em servidores.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">3</p></div><p class="txt">Apesar do nome, não tem relação com Java.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">4</p></div><p class="txt">Diferencia maiúsculas: idade e Idade são nomes diferentes.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">5</p></div><p class="txt">Cada instrução termina com ponto e vírgula (;).</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">13</p></div>
+
+</section>
+
+<section id="consolelog">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-consolelog"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-consolelog)"/></svg>
+<div class="head"><p class="kicker t-violet">JavaScript · console.log</p><h2 class="title">console.log: o programa falando com você</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:24px;width:860px">
+<div class="editor" style="width:860px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Olá, turma!'</span>);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="nu">2</span> + <span class="nu">3</span>);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Idade:'</span>, <span class="nu">17</span>);</p></div></div>
+<div class="console" style="width:860px"><p class="clabel tl-violet">▶ Console</p><p class="cout">Olá, turma!</p><p class="cout">5</p><p class="cout">Idade: 17</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;width:756px">
+<img class="shot" src="img/snack-logs-zoom.png" alt="Painel LOGS do Snack mostrando Chrome: Idade no ano que vem: 18" style="width:756px;height:102px">
+<p class="src">No Snack: clique em “No errors” no rodapé e abra a aba LOGS.</p>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">14</p></div>
+
+</section>
+
+<section id="var">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-var"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-var)"/></svg>
+<div class="head"><p class="kicker t-violet">Variáveis · ideia</p><h2 class="title">Uma variável é uma caixa com nome</h2></div>
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:14px;width:640px">
+<img class="shot" src="img/variavel.png" alt="Ilustração de uma caixa com a etiqueta mensagem recebendo um papel escrito Olá" style="width:600px;height:524px">
+<p class="src">Ilustração: javascript.info (CC BY-NC-SA), traduzida.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px;width:960px">
+<div class="editor" style="width:960px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">let</span> mensagem;</p><p class="ln">mensagem = <span class="st">'Olá!'</span>;</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(mensagem);</p></div></div>
+<div class="console" style="width:960px"><p class="clabel tl-violet">▶ Console</p><p class="cout">Olá!</p></div>
+<p class="txt">A caixa se chama <b>mensagem</b>. Dentro dela está o texto <b>'Olá!'</b>.</p>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">15</p></div>
+
+</section>
+
+<section id="var-troca">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-var-troca"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-var-troca)"/></svg>
+<div class="head"><p class="kicker t-violet">Variáveis · mudar o valor</p><h2 class="title">O valor pode ser trocado</h2></div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:14px;width:1080px">
+<img class="shot" src="img/variavel-troca.png" alt="Ilustração da caixa mensagem recebendo o papel Mundo enquanto o papel Olá antigo vai para a lixeira" style="width:1080px;height:529px">
+<p class="src">Ilustração: javascript.info (CC BY-NC-SA), traduzida.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px;width:536px">
+<div class="editor" style="width:536px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">let</span> mensagem = <span class="st">'Olá!'</span>;</p><p class="ln">mensagem = <span class="st">'Mundo!'</span>;</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(mensagem);</p></div></div>
+<div class="console" style="width:536px"><p class="clabel tl-violet">▶ Console</p><p class="cout">Mundo!</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">16</p></div>
+
+</section>
+
+<section id="aluno-variavel">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-aluno-variavel"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-aluno-variavel)"/></svg>
+<div class="head"><p class="kicker t-violet">Dinâmica · 10 minutos</p><h2 class="title">O aluno-variável</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:20px;width:860px"><div class="nrow"><div class="badge bg-violet"><p class="bn">1</p></div><p class="txt">Três voluntários vão à frente, cada um com uma folha e uma etiqueta: nota, idade e nome.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt">A etiqueta é o nome da variável. O que está escrito na folha é o valor.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">3</p></div><p class="txt">O professor lê uma linha por vez. A turma diz o que cada um escreve.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">4</p></div><p class="txt">Na última linha, quem é const se recusa a apagar a folha: erro!</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:756px"><div class="editor" style="width:756px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">let</span> nota = <span class="nu">5</span>;</p><p class="ln"><span class="kw">let</span> idade = <span class="nu">17</span>;</p><p class="ln"><span class="kw">const</span> nome = <span class="st">'Ana'</span>;</p><p class="ln">nota = nota + <span class="nu">2</span>;</p><p class="ln">idade = idade + <span class="nu">1</span>;</p><p class="ln">nome = <span class="st">'Bia'</span>;</p></div></div><div class="card bl-violet" style=""><p class="h3">Pergunta final</p><p class="sub">Quanto valem nota e idade? E por que o nome não mudou?</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">17</p></div>
+
+</section>
+
+<section id="letconst">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-letconst"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-letconst)"/></svg>
+<div class="head"><p class="kicker t-violet">Variáveis · let e const</p><h2 class="title">let muda, const não muda</h2></div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:20px;width:812px">
+<p class="h3">let</p>
+<div class="editor" style="width:812px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">let</span> pontos = <span class="nu">0</span>;</p><p class="ln">pontos = <span class="nu">10</span>;</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(pontos);</p></div></div>
+<div class="console" style="width:812px"><p class="clabel tl-violet">▶ Console</p><p class="cout">10</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;width:812px">
+<p class="h3">const</p>
+<div class="editor" style="width:812px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> escola = <span class="st">'IFAM'</span>;</p><p class="ln">escola = <span class="st">'Outra'</span>;</p></div></div>
+<div class="console" style="width:812px"><p class="clabel tl-orange">▶ Erro</p><p class="cerr">TypeError: Assignment to</p><p class="cerr">constant variable.</p></div>
+</div></div>
+<p class="txt" style="margin-top:28px"><b>Regra:</b> use const sempre que puder; use let quando o valor vai mudar.</p>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">18</p></div>
+
+</section>
+
+<section id="nomes">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-nomes"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-nomes)"/></svg>
+<div class="head"><p class="kicker t-violet">Variáveis · nomes</p><h2 class="title">Como dar nome às variáveis</h2></div>
+<div class="tbl" style="width:1664px">
+<div class="tr bg-cyan"><div class="tc" style="width:832px"><p class="tx-h">Pode</p></div><div class="tc bg-orange" style="width:832px"><p class="tx-h">Não pode ou cuidado</p></div></div>
+<div class="tr base"><div class="tc" style="width:832px"><p class="dt">nome</p></div><div class="tc" style="width:832px"><p class="dt">1nota (começa com número)</p></div></div><div class="tr alt"><div class="tc" style="width:832px"><p class="dt">nomeAluno</p></div><div class="tc" style="width:832px"><p class="dt">nome-aluno (tem hífen)</p></div></div><div class="tr base"><div class="tc" style="width:832px"><p class="dt">nota1</p></div><div class="tc" style="width:832px"><p class="dt">minha idade (tem espaço)</p></div></div><div class="tr alt"><div class="tc" style="width:832px"><p class="dt">_total</p></div><div class="tc" style="width:832px"><p class="dt">let (palavra reservada)</p></div></div><div class="tr base"><div class="tc" style="width:832px"><p class="dt">$preco</p></div><div class="tc" style="width:832px"><p class="dt">Idade ≠ idade (maiúsculas contam)</p></div></div>
+</div>
+<p class="txt" style="margin-top:32px">Use <b>camelCase</b>: a primeira palavra minúscula e as outras começando com maiúscula, como <b>nomeDoAluno</b>.</p>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-violet">19</p></div>
+
+</section>
+
+<section id="sec3" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec3)"/></svg>
+<p class="kicker tl-pink">Parte 03</p>
+<p class="wordmark tl-pink">typeof</p>
+<h2 class="div-title">Tipos de dados</h2>
+<p class="div-sub">Número, texto e verdadeiro ou falso.</p>
+
+</section>
+
+<section id="tipos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-tipos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-tipos)"/></svg>
+<div class="head"><p class="kicker t-pink">Tipos · os principais</p><h2 class="title">Os três tipos que mais vamos usar</h2></div>
+<div style="display:flex;gap:32px;align-items:stretch">
+<div class="card bl-pink" style="width:533px"><p class="h3">number</p><p class="sub">Números. O decimal usa ponto, não vírgula.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">17 · 7.5 · -3</p></div>
+<div class="card bl-pink" style="width:533px"><p class="h3">string</p><p class="sub">Texto. Sempre entre aspas simples, duplas ou crase.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">'Ana' · "Humaitá"</p></div>
+<div class="card bl-pink" style="width:533px"><p class="h3">boolean</p><p class="sub">Só dois valores: verdadeiro ou falso.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">true · false</p></div>
+</div>
+<p class="sub" style="margin-top:40px">Também existem <b>undefined</b> (caixa sem valor) e <b>null</b> (vazio de propósito). Os outros tipos ficam para depois.</p>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-pink">21</p></div>
+
+</section>
+
+<section id="typeof">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-typeof"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-typeof)"/></svg>
+<div class="head"><p class="kicker t-pink">Tipos · typeof</p><h2 class="title">Descobrindo o tipo com typeof</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:24px;width:900px">
+<div class="editor" style="width:900px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="nu">17</span>);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="st">'Ana'</span>);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="kw">true</span>);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="st">'17'</span>);</p></div></div>
+<div class="console" style="width:900px"><p class="clabel tl-pink">▶ Console</p><p class="cout">number</p><p class="cout">string</p><p class="cout">boolean</p><p class="cout">string</p></div>
+</div>
+<div class="card bl-pink" style="width:716px"><p class="h3">Atenção</p><p class="txt">'17' entre aspas é texto, não número.</p><p class="sub">Isso vai fazer diferença nos operadores, logo a seguir.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-pink">22</p></div>
+
+</section>
+
+<section id="pausa2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa2)"/></svg>
+<div class="head"><p class="kicker t-pink">Pausa · todo mundo junto</p><h2 class="title">Seu console está falando?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">O painel LOGS aberto (clique em “No errors” no rodapé).</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">Um console.log mostrando o seu nome.</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">typeof mostrando number e string.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 2</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-pink">23</p></div>
+
+</section>
+
+<section id="sec4" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec4"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec4)"/></svg>
+<p class="kicker tl-orange">Parte 04</p>
+<p class="wordmark tl-orange">+ - * /</p>
+<h2 class="div-title">Operadores</h2>
+<p class="div-sub">Fazer contas e comparar valores.</p>
+
+</section>
+
+<section id="aritmeticos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-aritmeticos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-aritmeticos)"/></svg>
+<div class="head"><p class="kicker t-orange">Operadores · aritméticos</p><h2 class="title">Fazendo contas</h2></div>
+<div class="tbl" style="width:1664px">
+<div class="tr bg-orange"><div class="tc" style="width:300px"><p class="tx-h">Operador</p></div><div class="tc" style="width:620px"><p class="tx-h">Exemplo</p></div><div class="tc" style="width:744px"><p class="tx-h">Resultado</p></div></div>
+<div class="tr base"><div class="tc" style="width:300px"><p class="dt"><b>+</b></p></div><div class="tc" style="width:620px"><p class="dt">10 + 3</p></div><div class="tc" style="width:744px"><p class="dt">13</p></div></div><div class="tr alt"><div class="tc" style="width:300px"><p class="dt"><b>-</b></p></div><div class="tc" style="width:620px"><p class="dt">10 - 3</p></div><div class="tc" style="width:744px"><p class="dt">7</p></div></div><div class="tr base"><div class="tc" style="width:300px"><p class="dt"><b>*</b></p></div><div class="tc" style="width:620px"><p class="dt">10 * 3</p></div><div class="tc" style="width:744px"><p class="dt">30</p></div></div><div class="tr alt"><div class="tc" style="width:300px"><p class="dt"><b>/</b></p></div><div class="tc" style="width:620px"><p class="dt">10 / 3</p></div><div class="tc" style="width:744px"><p class="dt">3.3333333333333335</p></div></div><div class="tr base"><div class="tc" style="width:300px"><p class="dt"><b>%</b></p></div><div class="tc" style="width:620px"><p class="dt">10 % 3</p></div><div class="tc" style="width:744px"><p class="dt">1 (o resto da divisão)</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-orange">25</p></div>
+
+</section>
+
+<section id="mais-texto">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-mais-texto"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-mais-texto)"/></svg>
+<div class="head"><p class="kicker t-orange">Operadores · o + com texto</p><h2 class="title">O + também junta textos</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:24px;width:900px">
+<div class="editor" style="width:900px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> nome = <span class="st">'Ana'</span>;</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Olá, '</span> + nome);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'1'</span> + <span class="nu">2</span>);</p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="nu">1</span> + <span class="nu">2</span>);</p></div></div>
+<div class="console" style="width:900px"><p class="clabel tl-orange">▶ Console</p><p class="cout">Olá, Ana</p><p class="cout">12</p><p class="cout">3</p></div>
+</div>
+<div class="card bl-orange" style="width:716px"><p class="h3">Por quê?</p><p class="txt">Com texto, o + junta.</p><p class="txt">Com números, soma.</p><p class="sub">'1' + 2 vira '12', porque '1' é string.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-orange">26</p></div>
+
+</section>
+
+<section id="atalhos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-atalhos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-atalhos)"/></svg>
+<div class="head"><p class="kicker t-orange">Operadores · atribuição</p><h2 class="title">Atalho para somar e guardar</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:24px;width:900px">
+<div class="editor" style="width:900px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">let</span> pontos = <span class="nu">10</span>;</p><p class="ln">pontos += <span class="nu">5</span>;  <span class="cm">// 15</span></p><p class="ln">pontos += <span class="nu">2</span>;  <span class="cm">// 17</span></p><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(pontos);</p></div></div>
+<div class="console" style="width:900px"><p class="clabel tl-orange">▶ Console</p><p class="cout">17</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;width:716px">
+<div class="card bl-orange" style=""><p class="dt"><b>+=</b> soma e guarda</p></div>
+<div class="card bl-orange" style=""><p class="dt">pontos += 5 é o mesmo que pontos = pontos + 5</p></div>
+<div class="card bl-ink" style=""><p class="dt"><b>//</b> comentário: o JS ignora</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-orange">27</p></div>
+
+</section>
+
+<section id="comparacao">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-comparacao"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-comparacao)"/></svg>
+<div class="head"><p class="kicker t-orange">Operadores · comparação</p><h2 class="title">Comparações dão true ou false</h2></div>
+<div class="tbl" style="width:1664px">
+<div class="tr bg-orange"><div class="tc" style="width:220px"><p class="tx-h">Operador</p></div><div class="tc" style="width:520px"><p class="tx-h">Significa</p></div><div class="tc" style="width:480px"><p class="tx-h">Exemplo</p></div><div class="tc" style="width:444px"><p class="tx-h">Resultado</p></div></div>
+<div class="tr base"><div class="tc" style="width:220px"><p class="dt"><b>></b></p></div><div class="tc" style="width:520px"><p class="dt">maior que</p></div><div class="tc" style="width:480px"><p class="dt">5 > 3</p></div><div class="tc" style="width:444px"><p class="dt t-cyan"><b>true</b></p></div></div><div class="tr alt"><div class="tc" style="width:220px"><p class="dt"><b><</b></p></div><div class="tc" style="width:520px"><p class="dt">menor que</p></div><div class="tc" style="width:480px"><p class="dt">5 < 3</p></div><div class="tc" style="width:444px"><p class="dt t-orange"><b>false</b></p></div></div><div class="tr base"><div class="tc" style="width:220px"><p class="dt"><b>>=</b></p></div><div class="tc" style="width:520px"><p class="dt">maior ou igual</p></div><div class="tc" style="width:480px"><p class="dt">7 >= 7</p></div><div class="tc" style="width:444px"><p class="dt t-cyan"><b>true</b></p></div></div><div class="tr alt"><div class="tc" style="width:220px"><p class="dt"><b><=</b></p></div><div class="tc" style="width:520px"><p class="dt">menor ou igual</p></div><div class="tc" style="width:480px"><p class="dt">6 <= 5</p></div><div class="tc" style="width:444px"><p class="dt t-orange"><b>false</b></p></div></div><div class="tr base"><div class="tc" style="width:220px"><p class="dt"><b>===</b></p></div><div class="tc" style="width:520px"><p class="dt">igual</p></div><div class="tc" style="width:480px"><p class="dt">5 === 5</p></div><div class="tc" style="width:444px"><p class="dt t-cyan"><b>true</b></p></div></div><div class="tr alt"><div class="tc" style="width:220px"><p class="dt"><b>!==</b></p></div><div class="tc" style="width:520px"><p class="dt">diferente</p></div><div class="tc" style="width:480px"><p class="dt">5 !== 5</p></div><div class="tc" style="width:444px"><p class="dt t-orange"><b>false</b></p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-orange">28</p></div>
+
+</section>
+
+<section id="sec5" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec5"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec5)"/></svg>
+<p class="kicker tl-green">Parte 05</p>
+<p class="wordmark tl-green">if ( )</p>
+<h2 class="div-title">Frases e decisões</h2>
+<p class="div-sub">Template strings e if/else.</p>
+
+</section>
+
+<section id="template">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-template"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-template)"/></svg>
+<div class="head"><p class="kicker t-green">Decisões · template strings</p><h2 class="title">Texto com variáveis dentro</h2></div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<p class="sub">Com +, dá para montar a frase, mas é fácil esquecer um espaço:</p>
+<div class="editor" style="width:1664px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">com-mais.js</p></div><div class="ebody"><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Olá, '</span> + nome + <span class="st">'! Você tem '</span> + idade + <span class="st">' anos.'</span>);</p></div></div>
+<p class="sub">Com crase e ${ }, a frase fica inteira:</p>
+<div class="editor" style="width:1664px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">com-crase.js</p></div><div class="ebody"><p class="ln"><span class="fn">console</span>.<span class="fn">log</span>(<span class="st">`Olá, ${nome}! Você tem ${idade} anos.`</span>);</p></div></div>
+<div class="console" style="width:1664px"><p class="clabel tl-green">▶ Console (as duas linhas)</p><p class="cout">Olá, Ana! Você tem 17 anos.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">30</p></div>
+
+</section>
+
+<section id="template-app">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-template-app"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-template-app)"/></svg>
+<div class="head"><p class="kicker t-green">Decisões · template strings no app</p><h2 class="title">A frase na tela do celular</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<img class="shot" src="img/snack-app-zoom.png" alt="Snack com o código usando const nome, let idade, console.log e uma template string dentro do Text, a pré-visualização mostrando Olá, Ana! Ano que vem você terá 18 anos e o painel LOGS" style="width:1160px;height:600px">
+<div style="display:flex;flex-direction:column;gap:24px;width:456px">
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">1</p></div><p class="sub">const guarda o nome.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">2</p></div><p class="sub">let guarda a idade, que muda.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">3</p></div><p class="sub">A crase monta a frase dentro do Text.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">4</p></div><p class="sub">O console.log mostra a idade em LOGS.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">31</p></div>
+
+</section>
+
+<section id="if">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-if"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-if)"/></svg>
+<div class="head"><p class="kicker t-green">Decisões · if</p><h2 class="title">if: o programa decide</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:24px;width:900px">
+<div class="editor" style="width:900px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> nota = <span class="nu">8</span>;</p><p class="ln"><span class="kw">if</span> (nota &gt;= <span class="nu">6</span>) {</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Passou!'</span>);</p><p class="ln">}</p></div></div>
+<div class="console" style="width:900px"><p class="clabel tl-green">▶ Console</p><p class="cout">Passou!</p></div>
+</div>
+<div class="card bl-green" style="width:716px"><p class="h3">Como ler</p><p class="sub"><b>if</b> quer dizer “se”.</p><p class="sub">Entre ( ) fica a condição, que dá true ou false.</p><p class="sub">O bloco entre { } só roda se a condição for true.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">32</p></div>
+
+</section>
+
+<section id="ifelse">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-ifelse"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-ifelse)"/></svg>
+<div class="head"><p class="kicker t-green">Decisões · if e else</p><h2 class="title">Um caminho ou outro</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> n1 = <span class="nu">5</span>;</p><p class="ln"><span class="kw">const</span> n2 = <span class="nu">6</span>;</p><p class="ln"><span class="kw">const</span> media = (n1 + n2) / <span class="nu">2</span>;</p><p class="ln"><span class="kw">const</span> mediaMinima = <span class="nu">6</span>;</p><p class="ln"><span class="kw">if</span> (media &gt;= mediaMinima) {</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Aprovado'</span>);</p><p class="ln">} <span class="kw">else</span> {</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Em recuperação'</span>);</p><p class="ln">}</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="console" style="width:616px"><p class="clabel tl-green">▶ Console</p><p class="cout">Em recuperação</p></div>
+<div class="card bl-green" style=""><p class="txt"><b>else</b> quer dizer “senão”.</p><p class="sub">A média é 5,5, então vai para o else.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">33</p></div>
+
+</section>
+
+<section id="elseif">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-elseif"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-elseif)"/></svg>
+<div class="head"><p class="kicker t-green">Decisões · else if</p><h2 class="title">Mais de dois caminhos</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> hora = <span class="nu">14</span>;</p><p class="ln"><span class="kw">if</span> (hora &lt; <span class="nu">12</span>) {</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Bom dia!'</span>);</p><p class="ln">} <span class="kw">else</span> <span class="kw">if</span> (hora &lt; <span class="nu">18</span>) {</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Boa tarde!'</span>);</p><p class="ln">} <span class="kw">else</span> {</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="st">'Boa noite!'</span>);</p><p class="ln">}</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="console" style="width:616px"><p class="clabel tl-green">▶ Console</p><p class="cout">Boa tarde!</p></div>
+<div class="card bl-green" style=""><p class="sub">O JavaScript testa de cima para baixo e para no primeiro que der true.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">34</p></div>
+
+</section>
+
+<section id="pausa3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa3)"/></svg>
+<div class="head"><p class="kicker t-green">Pausa · todo mundo junto</p><h2 class="title">Seu app já decide?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-green"><p class="bn-d">✓</p></div><p class="txt">Uma média calculada com (n1 + n2) / 2.</p></div><div class="nrow"><div class="badge bg-green"><p class="bn-d">✓</p></div><p class="txt">O if/else mostrando Aprovado ou Em recuperação.</p></div><div class="nrow"><div class="badge bg-green"><p class="bn-d">✓</p></div><p class="txt">Nenhuma tela vermelha.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 4</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">35</p></div>
+
+</section>
+
+<section id="pratica">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pratica"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pratica)"/></svg>
+<div class="head"><p class="kicker t-green">Mão na massa · no Snack</p><h2 class="title">Exercícios em três degraus</h2></div>
+<div style="display:grid;grid-template-columns:820px 820px;gap:18px 24px"><div class="card bl-cyan" style="padding:18px 24px"><p class="kicker t-cyan" style="font-size:24px;margin:0 0 6px">Degrau 1 · mudar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="sub">No código do slide “No app”, troque nome e idade pelos seus.</p></div></div><div class="card bl-cyan" style="padding:18px 24px"><p class="kicker t-cyan" style="font-size:24px;margin:0 0 6px">Degrau 1 · mudar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub">No código da média, troque as notas para 7 e 9. Diga o resultado antes de rodar.</p></div></div><div class="card bl-orange" style="padding:18px 24px"><p class="kicker t-orange" style="font-size:24px;margin:0 0 6px">Degrau 2 · completar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-orange"><p class="bn">3</p></div><p class="sub">Complete:<br>console.log(`Olá, ${____}!`);</p></div></div><div class="card bl-orange" style="padding:18px 24px"><p class="kicker t-orange" style="font-size:24px;margin:0 0 6px">Degrau 2 · completar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-orange"><p class="bn">4</p></div><p class="sub">Mostre “Calor!” acima de 30 graus:<br>if (__________) {...}</p></div></div><div class="card bl-green" style="padding:18px 24px"><p class="kicker t-green" style="font-size:24px;margin:0 0 6px">Degrau 3 · do zero</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">5</p></div><p class="sub">Crie n1 e n2, calcule a média e use if/else para Aprovado ou Em recuperação.</p></div></div><div class="card bl-green" style="padding:18px 24px"><p class="kicker t-green" style="font-size:24px;margin:0 0 6px">Degrau 3 · desafio</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">6</p></div><p class="sub">Lanche de 20 reais com 10% de desconto no pix. Mostre o preço.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">36</p></div>
+
+</section>
+
+<section id="resumo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-resumo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-resumo)"/></svg>
+<div class="head"><p class="kicker t-green">Aula 02 · resumo</p><h2 class="title">O que levamos de hoje</h2></div>
+<div style="display:flex;gap:24px;align-items:stretch">
+<div class="card bl-violet" style="width:313px"><p class="h3">Variáveis</p><p class="sub">const não muda, let muda.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">let x = 1;</p></div>
+<div class="card bl-pink" style="width:313px"><p class="h3">Tipos</p><p class="sub">Número, texto e true ou false.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">typeof</p></div>
+<div class="card bl-orange" style="width:313px"><p class="h3">Operadores</p><p class="sub">Contas e comparações.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">=== +=</p></div>
+<div class="card bl-green" style="width:313px"><p class="h3">Crase</p><p class="sub">Frases com variáveis dentro.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">${{nome}}</p></div>
+<div class="card bl-green" style="width:313px"><p class="h3">if/else</p><p class="sub">O programa escolhe o caminho.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">if ( )</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · JavaScript · Aula 02</p><p class="foot-n t-green">37</p></div>
+
+</section>
+
+<section id="proxima" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-proxima"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-proxima)"/></svg>
+<p class="kicker tl-green">Para a Aula 03</p>
+<h2 class="div-title">Antes da próxima aula</h2>
+<div style="display:flex;flex-direction:column;gap:24px;margin-top:24px;width:1500px">
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">1</p></div><p class="div-sub" style="color:#E9E1D4">Termine os exercícios que faltaram.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">2</p></div><p class="div-sub" style="color:#E9E1D4">Guarde seu código: copie para um arquivo ou para o caderno.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">3</p></div><p class="div-sub" style="color:#E9E1D4">Leia no javascript.info: Variáveis e Tipos de dados.</p></div>
+</div>
+
+</section>
+
+<section id="obrigado" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">console.log(</p><p class="paper-code">&nbsp;&nbsp;'Até a próxima!'</p><p class="paper-code">);</p><p class="paper-num" style="margin-top:56px">:)</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-obrigado"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-obrigado)"/></svg>
+<div style="display:flex;flex-direction:column;gap:24px;width:1060px">
+<h2 class="cv-title" style="font-size:150px">Obrigado!</h2>
+<p class="cv-sub">Dúvidas?</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div></div>
+
+</section>
+
+</div></div>
+<div class="v-prog" aria-hidden="true"><i id="v-prog"></i></div>
+<nav class="v-barra" aria-label="Navegação dos slides">
+  <button class="v-btn" type="button" id="v-ant" aria-label="Slide anterior"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg></button>
+  <p class="v-cont" id="v-cont" aria-live="polite">1 / 39</p>
+  <button class="v-btn v-btn-p" type="button" id="v-prox" aria-label="Próximo slide"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg></button>
+  <button class="v-btn v-txt" type="button" id="v-ver-grade" aria-label="Ver todos os slides" title="Todos os slides (G)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Todos</span></button>
+</nav>
+<div class="v-grade" id="v-grade" hidden>
+  <div class="v-grade-topo"><p>Todos os slides</p><button class="v-btn" type="button" id="v-fecha-grade" aria-label="Fechar">✕</button></div>
+  <div class="v-grade-lista" id="v-grade-lista"></div>
+</div>
+<p class="v-girar" id="v-girar">Gire o celular para ver os slides maiores.</p>
+<script>window.DECK = {"secoes": [{"n": 1, "nome": "Abertura, objetivos, diagnóstico e kit de códigos"}, {"n": 5, "nome": "Primeiro app no celular com Snack e Expo Go"}, {"n": 12, "nome": "Variáveis, let e const, console.log"}, {"n": 20, "nome": "Tipos de dados e typeof"}, {"n": 24, "nome": "Operadores aritméticos e de comparação"}, {"n": 29, "nome": "Template strings e if/else"}, {"n": 35, "nome": "Pausa, exercícios em degraus, resumo e encerramento"}], "titulos": ["JavaScript 1", "O que você vai saber ao final da aula", "Diagnóstico: o que você lembra de lógica?", "Deu erro? Tem código pronto", "Primeiro app no celular", "Instale o Expo Go", "Abra o Snack no computador", "Leia o QR code", "Mude o texto e olhe o celular", "Deu tela vermelha? Calma", "Seu app está no celular?", "Variáveis", "A linguagem por trás do React Native", "console.log: o programa falando com você", "Uma variável é uma caixa com nome", "O valor pode ser trocado", "O aluno-variável", "let muda, const não muda", "Como dar nome às variáveis", "Tipos de dados", "Os três tipos que mais vamos usar", "Descobrindo o tipo com typeof", "Seu console está falando?", "Operadores", "Fazendo contas", "O + também junta textos", "Atalho para somar e guardar", "Comparações dão true ou false", "Frases e decisões", "Texto com variáveis dentro", "A frase na tela do celular", "if: o programa decide", "Um caminho ou outro", "Mais de dois caminhos", "Seu app já decide?", "Exercícios em três degraus", "O que levamos de hoje", "Antes da próxima aula", "Obrigado!"]};</script>
+<script src="../../assets/slides.js"></script>
+
+</body>
+</html>

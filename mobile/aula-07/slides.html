@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 07 · Telas estáticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body class="v-body">
+<header class="v-topo">
+  <a class="v-voltar" href="./"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg><span>Aula 07</span></a>
+  <p class="v-nome">Telas estáticas<span id="v-sec"></span></p>
+  <button class="v-btn" type="button" id="v-tela" aria-label="Tela cheia" title="Tela cheia (F)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+<div class="v-palco" id="v-palco"><div class="v-deck" id="v-deck">
+<section id="cover" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">&lt;ScrollView&gt;</p><p class="paper-code">&nbsp;&nbsp;...</p><p class="paper-label">AULA</p><p class="paper-num" style="margin-top:4px">07</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<div class="tape tape-r" style="left:1620px;top:800px;width:220px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-cover"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-cover)"/></svg>
+<div style="display:flex;flex-direction:column;gap:28px;width:1060px">
+<p class="cv-kicker">Aula 07 · Programação para Dispositivos Móveis</p>
+<h1 class="cv-title">Telas estáticas</h1>
+<p class="cv-sub">Montando telas de app do começo ao fim</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;width:1060px"><p class="chip bg-orange chip-w">perfil</p><p class="chip bg-cyan chip-w">borderRadius</p><p class="chip bg-pink chip-w">ScrollView</p><p class="chip bg-violet chip-w">sua tela</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div></div>
+
+</section>
+
+<section id="objetivos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-objetivos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-objetivos)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aula 07 · objetivos</p><h2 class="title">O que você vai saber ao final da aula</h2></div>
+<div style="display:flex;flex-direction:column;gap:22px"><div class="nrow"><div class="badge bg-orange"><p class="bn">1</p></div><p class="txt">Montar uma tela de perfil passo a passo.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt">Deixar a foto redonda com borderRadius.</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">3</p></div><p class="txt">Fazer uma lista grande rolar com ScrollView.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">4</p></div><p class="txt">Criar a tela de perfil com os seus dados.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">02</p></div>
+
+</section>
+
+<section id="aquecimento">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-aquecimento"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-aquecimento)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aquecimento · Aula 06</p><h2 class="title">O que aparece?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start"><div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="pu">&lt;</span><span class="va">View</span> style={{ flexDirection: <span class="st">'row'</span> }}&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;A<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;B<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;C<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;/</span><span class="va">View</span>&gt;</p></div></div>
+<div class="console" style="width:616px"><p class="clabel tl-cyan">▶ Resposta</p><p class="cout">?</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">03</p></div>
+
+</section>
+
+<section id="aquecimento-resp">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-aquecimento-resp"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-aquecimento-resp)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aquecimento · respostas</p><h2 class="title">O que aparece?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start"><div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="pu">&lt;</span><span class="va">View</span> style={{ flexDirection: <span class="st">'row'</span> }}&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;A<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;B<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;C<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;/</span><span class="va">View</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:20px;width:616px"><div class="console" style="width:616px"><p class="clabel tl-cyan">▶ Resposta</p><p class="cout">A B C   (lado a lado)</p></div>
+<div class="card bl-cyan" style=""><p class="sub">flexDirection: 'row' coloca os filhos em linha.</p><p class="sub">Sem ele, ficariam um embaixo do outro.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">04</p></div>
+
+</section>
+
+<section id="kit">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-kit"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-kit)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aula 07 · kit de códigos</p><h2 class="title">Deu erro? Tem código pronto</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:18px;width:1000px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">Código 1: tela de perfil completa</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt">Código 2: cardápio que rola</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="txt">Código 3: modelo do seu perfil</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-cyan" style=""><p class="h3">Como usar</p><p class="sub">1. Abra o kit da aula (link no grupo da turma).</p><p class="sub">2. Copie o código da etapa.</p><p class="sub">3. Apague o App.js e cole.</p><p class="sub">4. Siga a aula. Depois compare com o seu.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Usar o código pronto não é colar na prova: é para ninguém ficar para trás.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">05</p></div>
+
+</section>
+
+<section id="sec1" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec1)"/></svg>
+<p class="kicker tl-orange">Parte 01</p>
+<p class="wordmark tl-orange">perfil</p>
+<h2 class="div-title">Tela de perfil</h2>
+<p class="div-sub">Uma peça de cada vez.</p>
+
+</section>
+
+<section id="passo1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo1)"/></svg>
+<div class="head"><p class="kicker t-orange">Perfil · passo 1</p><h2 class="title">Foto e nome</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="pu">&lt;</span><span class="va">View</span> style={styles.tela}&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Image</span></p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;source={{ uri: foto }}</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;style={styles.foto}</p><p class="ln">&nbsp;&nbsp;/&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span> style={styles.nome}&gt;Ana Souza<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;/</span><span class="va">View</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%"><div style="width:96px;height:96px;border-radius:0px;background:#3B5998"></div><p style="font-family:Arial,sans-serif;margin:0;font-size:20px">Ana Souza</p></div></div><div class="card bl-orange" style=""><p class="sub">Foto com width e height (Aula 06). A tela usa alignItems: 'center'.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-orange">07</p></div>
+
+</section>
+
+<section id="passo2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo2)"/></svg>
+<div class="head"><p class="kicker t-cyan">Perfil · passo 2</p><h2 class="title">Foto redonda e texto cinza</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln">foto: {</p><p class="ln">&nbsp;&nbsp;width: <span class="nu">120</span>,</p><p class="ln">&nbsp;&nbsp;height: <span class="nu">120</span>,</p><p class="ln">&nbsp;&nbsp;borderRadius: <span class="nu">60</span>,</p><p class="ln">},</p><p class="ln">nome: { fontSize: <span class="nu">28</span> },</p><p class="ln">bio: { fontSize: <span class="nu">16</span>, color: <span class="st">'gray'</span> },</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%"><div style="width:96px;height:96px;border-radius:48px;background:#3B5998"></div><p style="font-family:Arial,sans-serif;margin:0;font-size:28px">Ana Souza</p><p style="font-family:Arial,sans-serif;margin:0;font-size:16px;color:gray">3º ano · Informática</p></div></div><div class="card bl-cyan" style=""><p class="sub"><b>borderRadius</b> arredonda os cantos. Metade da largura = círculo.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">08</p></div>
+
+</section>
+
+<section id="passo3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-passo3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-passo3)"/></svg>
+<div class="head"><p class="kicker t-orange">Perfil · passo 3</p><h2 class="title">Um botão desenhado</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="pu">&lt;</span><span class="va">View</span> style={styles.botao}&gt;</p><p class="ln">&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span> style={styles.textoBotao}&gt;Seguir<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;/</span><span class="va">View</span>&gt;</p><p class="ln">&nbsp;</p><p class="ln">botao: { backgroundColor: <span class="st">'blue'</span>, padding: <span class="nu">12</span> },</p><p class="ln">textoBotao: { color: <span class="st">'white'</span> },</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%"><div style="width:96px;height:96px;border-radius:48px;background:#3B5998"></div><p style="font-family:Arial,sans-serif;margin:0;font-size:28px">Ana Souza</p><p style="font-family:Arial,sans-serif;margin:0;font-size:16px;color:gray">3º ano · Informática</p><div style="background:blue;padding:8px 20px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Seguir</p></div></div></div><div class="card bl-orange" style=""><p class="sub">Por enquanto é só desenho: clicar não faz nada. Na Aula 08 ele ganha vida.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-orange">09</p></div>
+
+</section>
+
+<section id="vez1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-vez1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-vez1)"/></svg>
+<div class="head"><p class="kicker t-cyan">Sua vez · 8 min no Snack</p><h2 class="title">Personalize o perfil</h2></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div class="card bl-cyan" style="padding:20px 28px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="sub">Abra o <b>Código 1</b> do kit.</p></div></div><div class="card bl-cyan" style="padding:20px 28px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub">Troque o nome e a bio.</p></div></div><div class="card bl-cyan" style="padding:20px 28px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="sub">Mude a cor do botão.</p></div></div><div class="card bl-cyan" style="padding:20px 28px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">4</p></div><p class="sub">Extra: deixe a foto com cantos só um pouco redondos (borderRadius: 20).</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">10</p></div>
+
+</section>
+
+<section id="pausa1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa1)"/></svg>
+<div class="head"><p class="kicker t-cyan">Pausa · todo mundo junto</p><h2 class="title">Seu perfil apareceu?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">Foto redonda.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">Nome grande e bio cinza.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">Botão azul com texto branco.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 1</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-cyan">11</p></div>
+
+</section>
+
+<section id="sec2" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec2)"/></svg>
+<p class="kicker tl-pink">Parte 02</p>
+<p class="wordmark tl-pink">scroll</p>
+<h2 class="div-title">ScrollView</h2>
+<p class="div-sub">Quando a lista não cabe na tela.</p>
+
+</section>
+
+<section id="problema">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-problema"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-problema)"/></svg>
+<div class="head"><p class="kicker t-pink">ScrollView · o problema</p><h2 class="title">A lista cortou</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="pu">&lt;</span><span class="va">View</span>&gt;</p><p class="ln">&nbsp;&nbsp;{pratos.map((p) =&gt; (</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span> key={p}&gt;{p}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;))}</p><p class="ln"><span class="pu">&lt;/</span><span class="va">View</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;gap:8px;width:100%;height:330px;overflow:hidden"><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Tambaqui assado</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Caldeirada</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">X-caboquinho</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Tacacá</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Baião de dois</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Peixe frito</p></div></div></div><div class="card bl-orange" style=""><p class="sub">Com muitos itens, o resto fica escondido embaixo. Não dá para rolar.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-pink">13</p></div>
+
+</section>
+
+<section id="scroll">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-scroll"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-scroll)"/></svg>
+<div class="head"><p class="kicker t-pink">ScrollView · a solução</p><h2 class="title">Troque View por ScrollView</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="pu">&lt;</span><span class="va">ScrollView</span>&gt;</p><p class="ln">&nbsp;&nbsp;{pratos.map((p) =&gt; (</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span> key={p}&gt;{p}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;))}</p><p class="ln"><span class="pu">&lt;/</span><span class="va">ScrollView</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;gap:8px;width:100%;height:330px;overflow:hidden"><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Tambaqui assado</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Caldeirada</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">X-caboquinho</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Tacacá</p></div><div style="background:#A84700;padding:8px 12px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:white">Baião de dois</p></div><p style="font-family:Arial,sans-serif;margin:0;font-size:20px;text-align:center">⇵ arraste para rolar</p></div></div><div class="card bl-pink" style=""><p class="sub">Só muda a tag de fora. Agora o dedo arrasta a lista para cima.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-pink">14</p></div>
+
+</section>
+
+<section id="vez2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-vez2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-vez2)"/></svg>
+<div class="head"><p class="kicker t-pink">Sua vez · 8 min no Snack</p><h2 class="title">Monte o seu cardápio</h2></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">1</p></div><p class="sub">Abra o <b>Código 2</b> do kit.</p></div></div><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">2</p></div><p class="sub">Troque três pratos por comidas que você gosta.</p></div></div><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">3</p></div><p class="sub">Mude a cor dos itens.</p></div></div><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">4</p></div><p class="sub">Extra: troque o título “Cardápio” pelo nome de uma lanchonete inventada.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-pink">15</p></div>
+
+</section>
+
+<section id="pausa2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa2)"/></svg>
+<div class="head"><p class="kicker t-pink">Pausa · todo mundo junto</p><h2 class="title">Sua lista rola?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">ScrollView importado.</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">pratos.map com key.</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">A lista sobe quando arrasta o dedo.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 2</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-pink">16</p></div>
+
+</section>
+
+<section id="sec3" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec3)"/></svg>
+<p class="kicker tl-violet">Parte 03</p>
+<p class="wordmark tl-violet">eu</p>
+<h2 class="div-title">A sua tela</h2>
+<p class="div-sub">Um perfil com os seus dados.</p>
+
+</section>
+
+<section id="modelo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-modelo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-modelo)"/></svg>
+<div class="head"><p class="kicker t-violet">Sua tela · o modelo</p><h2 class="title">Comece pelo Código 3</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> nome = <span class="st">'Seu nome aqui'</span>;</p><p class="ln"><span class="kw">const</span> curso = <span class="st">'Sua turma aqui'</span>;</p><p class="ln"><span class="kw">const</span> gostos = [<span class="st">'Coisa 1'</span>, <span class="st">'Coisa 2'</span>, <span class="st">'Coisa 3'</span>];</p></div></div>
+<div style="display:flex;flex-direction:column;gap:20px;width:616px">
+<div class="card bl-violet" style=""><p class="sub">Troque só o que está entre aspas.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Os gostos aparecem com map, como no cardápio.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-violet">18</p></div>
+
+</section>
+
+<section id="vez3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-vez3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-vez3)"/></svg>
+<div class="head"><p class="kicker t-violet">Sua vez · 15 min no Snack</p><h2 class="title">Seu perfil, do seu jeito</h2></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div class="card bl-violet" style="padding:20px 28px"><div class="nrow"><div class="badge bg-violet"><p class="bn">1</p></div><p class="sub">Coloque o seu nome e a sua turma.</p></div></div><div class="card bl-violet" style="padding:20px 28px"><div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="sub">Escreva três coisas de que você gosta.</p></div></div><div class="card bl-violet" style="padding:20px 28px"><div class="nrow"><div class="badge bg-violet"><p class="bn">3</p></div><p class="sub">Mude pelo menos uma cor e um fontSize.</p></div></div><div class="card bl-violet" style="padding:20px 28px"><div class="nrow"><div class="badge bg-violet"><p class="bn">4</p></div><p class="sub">Extra: troque View por ScrollView e coloque dez gostos.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-violet">19</p></div>
+
+</section>
+
+<section id="pausa3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa3)"/></svg>
+<div class="head"><p class="kicker t-violet">Pausa · todo mundo junto</p><h2 class="title">Seu perfil está pronto?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-violet"><p class="bn">✓</p></div><p class="txt">Seu nome e sua turma na tela.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">✓</p></div><p class="txt">Três gostos aparecendo.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">✓</p></div><p class="txt">Uma cor diferente do modelo.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 3</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-violet">20</p></div>
+
+</section>
+
+<section id="pratica">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pratica"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pratica)"/></svg>
+<div class="head"><p class="kicker t-green">Mão na massa · no Snack</p><h2 class="title">Exercícios em três degraus</h2></div>
+<div style="display:grid;grid-template-columns:820px 820px;gap:18px 24px"><div class="card bl-cyan" style="padding:18px 24px"><p class="kicker t-cyan" style="font-size:24px;margin:0 0 6px">Degrau 1 · mudar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="sub">No Código 1 do kit, troque o nome e a cor do botão.</p></div></div><div class="card bl-cyan" style="padding:18px 24px"><p class="kicker t-cyan" style="font-size:24px;margin:0 0 6px">Degrau 1 · mudar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub">No Código 2 do kit, coloque mais dois pratos na lista.</p></div></div><div class="card bl-orange" style="padding:18px 24px"><p class="kicker t-orange" style="font-size:24px;margin:0 0 6px">Degrau 2 · completar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-orange"><p class="bn">3</p></div><p class="sub">Foto redonda de 100 por 100:<br>borderRadius: ______</p></div></div><div class="card bl-orange" style="padding:18px 24px"><p class="kicker t-orange" style="font-size:24px;margin:0 0 6px">Degrau 2 · completar</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-orange"><p class="bn">4</p></div><p class="sub">Lista que rola:<br>&lt;______&gt; ... &lt;/______&gt;</p></div></div><div class="card bl-green" style="padding:18px 24px"><p class="kicker t-green" style="font-size:24px;margin:0 0 6px">Degrau 3 · do zero</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">5</p></div><p class="sub">Tela de contato: foto, nome, telefone e um botão “Ligar”.</p></div></div><div class="card bl-green" style="padding:18px 24px"><p class="kicker t-green" style="font-size:24px;margin:0 0 6px">Degrau 3 · desafio</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">6</p></div><p class="sub">Lista de 10 filmes que rola, cada um numa caixa colorida.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-green">21</p></div>
+
+</section>
+
+<section id="resumo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-resumo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-resumo)"/></svg>
+<div class="head"><p class="kicker t-green">Aula 07 · resumo</p><h2 class="title">O que levamos de hoje</h2></div>
+<div style="display:grid;grid-template-columns:820px 820px;gap:24px"><div class="card bl-orange" style=""><p class="h3">Perfil</p><p class="sub">Foto, nome, bio e botão.</p><p class="chip-code" style="align-self:flex-start">alignItems: 'center'</p></div><div class="card bl-cyan" style=""><p class="h3">borderRadius</p><p class="sub">Arredonda os cantos.</p><p class="chip-code" style="align-self:flex-start">borderRadius: 60</p></div><div class="card bl-pink" style=""><p class="h3">ScrollView</p><p class="sub">Lista que rola.</p><p class="chip-code" style="align-self:flex-start"><ScrollView></p></div><div class="card bl-violet" style=""><p class="h3">map</p><p class="sub">Um item por elemento.</p><p class="chip-code" style="align-self:flex-start">pratos.map(...)</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 07</p><p class="foot-n t-green">22</p></div>
+
+</section>
+
+<section id="proxima" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-proxima"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-proxima)"/></svg>
+<p class="kicker tl-green">Aula 08 · Estado e eventos</p>
+<h2 class="div-title">Próxima aula: o botão funciona</h2>
+<div style="display:flex;flex-direction:column;gap:24px;margin-top:24px;width:1500px"><div class="nrow"><div class="badge bg-green"><p class="bn-d">1</p></div><p class="div-sub" style="color:#E9E1D4">Contador que soma quando aperta.</p></div><div class="nrow"><div class="badge bg-green"><p class="bn-d">2</p></div><p class="div-sub" style="color:#E9E1D4">useState: a tela que muda sozinha.</p></div><div class="nrow"><div class="badge bg-green"><p class="bn-d">3</p></div><p class="div-sub" style="color:#E9E1D4">Termine os degraus 1 e 2 de hoje.</p></div></div>
+
+</section>
+
+<section id="obrigado" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">&lt;Text&gt;</p><p class="paper-code">&nbsp;&nbsp;Até a próxima!</p><p class="paper-code">&lt;/Text&gt;</p><p class="paper-num" style="margin-top:56px">:)</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-obrigado"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-obrigado)"/></svg>
+<div style="display:flex;flex-direction:column;gap:24px;width:1060px">
+<h2 class="cv-title" style="font-size:150px">Obrigado!</h2>
+<p class="cv-sub">Dúvidas?</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div></div>
+
+</section>
+
+</div></div>
+<div class="v-prog" aria-hidden="true"><i id="v-prog"></i></div>
+<nav class="v-barra" aria-label="Navegação dos slides">
+  <button class="v-btn" type="button" id="v-ant" aria-label="Slide anterior"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg></button>
+  <p class="v-cont" id="v-cont" aria-live="polite">1 / 24</p>
+  <button class="v-btn v-btn-p" type="button" id="v-prox" aria-label="Próximo slide"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg></button>
+  <button class="v-btn v-txt" type="button" id="v-ver-grade" aria-label="Ver todos os slides" title="Todos os slides (G)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Todos</span></button>
+</nav>
+<div class="v-grade" id="v-grade" hidden>
+  <div class="v-grade-topo"><p>Todos os slides</p><button class="v-btn" type="button" id="v-fecha-grade" aria-label="Fechar">✕</button></div>
+  <div class="v-grade-lista" id="v-grade-lista"></div>
+</div>
+<p class="v-girar" id="v-girar">Gire o celular para ver os slides maiores.</p>
+<script>window.DECK = {"secoes": [{"n": 1, "nome": "Abertura, aquecimento e kit de códigos"}, {"n": 6, "nome": "Tela de perfil passo a passo"}, {"n": 12, "nome": "ScrollView"}, {"n": 17, "nome": "A sua tela"}, {"n": 21, "nome": "Exercícios e fechamento"}], "titulos": ["Telas estáticas", "O que você vai saber ao final da aula", "O que aparece?", "O que aparece?", "Deu erro? Tem código pronto", "Tela de perfil", "Foto e nome", "Foto redonda e texto cinza", "Um botão desenhado", "Personalize o perfil", "Seu perfil apareceu?", "ScrollView", "A lista cortou", "Troque View por ScrollView", "Monte o seu cardápio", "Sua lista rola?", "A sua tela", "Comece pelo Código 3", "Seu perfil, do seu jeito", "Seu perfil está pronto?", "Exercícios em três degraus", "O que levamos de hoje", "Próxima aula: o botão funciona", "Obrigado!"]};</script>
+<script src="../../assets/slides.js"></script>
+
+</body>
+</html>

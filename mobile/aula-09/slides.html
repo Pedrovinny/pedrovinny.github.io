@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 09 · Formulários</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body class="v-body">
+<header class="v-topo">
+  <a class="v-voltar" href="./"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg><span>Aula 09</span></a>
+  <p class="v-nome">Formulários<span id="v-sec"></span></p>
+  <button class="v-btn" type="button" id="v-tela" aria-label="Tela cheia" title="Tela cheia (F)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+<div class="v-palco" id="v-palco"><div class="v-deck" id="v-deck">
+<section id="cover" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">&lt;TextInput</p><p class="paper-code">&nbsp;&nbsp;onChangeText={setNome} /&gt;</p><p class="paper-label">AULA</p><p class="paper-num" style="margin-top:4px">09</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<div class="tape tape-r" style="left:1620px;top:800px;width:220px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-cover"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-cover)"/></svg>
+<div style="display:flex;flex-direction:column;gap:28px;width:1060px">
+<p class="cv-kicker">Aula 09 · Programação para Dispositivos Móveis</p>
+<h1 class="cv-title">Formulários</h1>
+<p class="cv-sub">O usuário digita, o app responde</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;width:1060px"><p class="chip bg-orange chip-w">TextInput</p><p class="chip bg-cyan chip-w">Number()</p><p class="chip bg-pink chip-w">? :</p><p class="chip bg-violet chip-w">revisão N2</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div></div>
+
+</section>
+
+<section id="objetivos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-objetivos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-objetivos)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aula 09 · objetivos</p><h2 class="title">O que você vai saber ao final da aula</h2></div>
+<div style="display:flex;flex-direction:column;gap:22px"><div class="nrow"><div class="badge bg-orange"><p class="bn">1</p></div><p class="txt">Ler o que o usuário digita com TextInput.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt">Transformar texto em número com Number().</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">3</p></div><p class="txt">Escolher entre dois textos com o ternário.</p></div><div class="nrow"><div class="badge bg-violet"><p class="bn">4</p></div><p class="txt">Revisar o conteúdo da N2.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">02</p></div>
+
+</section>
+
+<section id="aquecimento">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-aquecimento"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-aquecimento)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aquecimento · Aula 08</p><h2 class="title">O que aparece?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start"><div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> [casa, setCasa] = useState(<span class="nu">0</span>);</p><p class="ln">&nbsp;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Text</span>&gt;Casa: {casa}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Button</span> title=<span class="st">"Gol"</span></p><p class="ln">&nbsp;&nbsp;onPress={() =&gt; setCasa(casa + <span class="nu">1</span>)} /&gt;</p><p class="ln">&nbsp;</p><p class="ln"><span class="cm">// o botão Gol foi tocado 2 vezes</span></p></div></div>
+<div class="console" style="width:616px"><p class="clabel tl-cyan">▶ Resposta</p><p class="cout">?</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">03</p></div>
+
+</section>
+
+<section id="aquecimento-resp">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-aquecimento-resp"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-aquecimento-resp)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aquecimento · respostas</p><h2 class="title">O que aparece?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start"><div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> [casa, setCasa] = useState(<span class="nu">0</span>);</p><p class="ln">&nbsp;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Text</span>&gt;Casa: {casa}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Button</span> title=<span class="st">"Gol"</span></p><p class="ln">&nbsp;&nbsp;onPress={() =&gt; setCasa(casa + <span class="nu">1</span>)} /&gt;</p><p class="ln">&nbsp;</p><p class="ln"><span class="cm">// o botão Gol foi tocado 2 vezes</span></p></div></div>
+<div style="display:flex;flex-direction:column;gap:20px;width:616px"><div class="console" style="width:616px"><p class="clabel tl-cyan">▶ Resposta</p><p class="cout">Casa: 2</p></div>
+<div class="card bl-cyan" style=""><p class="sub">Começa em 0 e cada toque soma 1.</p><p class="sub">Mudou com setCasa, a tela atualiza.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">04</p></div>
+
+</section>
+
+<section id="kit">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-kit"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-kit)"/></svg>
+<div class="head"><p class="kicker t-cyan">Aula 09 · kit de códigos</p><h2 class="title">Deu erro? Tem código pronto</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:18px;width:1000px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">Código 1: olá com TextInput</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt">Código 2: soma de dois números</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="txt">Código 3: calculadora de média</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-cyan" style=""><p class="h3">Como usar</p><p class="sub">1. Abra o kit da aula (link no grupo da turma).</p><p class="sub">2. Copie o código da etapa.</p><p class="sub">3. Apague o App.js e cole.</p><p class="sub">4. Siga a aula. Depois compare com o seu.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Usar o código pronto não é colar na prova: é para ninguém ficar para trás.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">05</p></div>
+
+</section>
+
+<section id="sec1" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec1)"/></svg>
+<p class="kicker tl-orange">Parte 01</p>
+<p class="wordmark tl-orange">abc</p>
+<h2 class="div-title">TextInput</h2>
+<p class="div-sub">A caixa onde o usuário digita.</p>
+
+</section>
+
+<section id="textinput">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-textinput"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-textinput)"/></svg>
+<div class="head"><p class="kicker t-orange">TextInput · com estado</p><h2 class="title">O que digita aparece embaixo</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> [nome, setNome] = useState(<span class="st">''</span>);</p><p class="ln">&nbsp;</p><p class="ln"><span class="pu">&lt;</span><span class="va">TextInput</span></p><p class="ln">&nbsp;&nbsp;placeholder=<span class="st">"Digite seu nome"</span></p><p class="ln">&nbsp;&nbsp;value={nome}</p><p class="ln">&nbsp;&nbsp;onChangeText={setNome}</p><p class="ln">/&gt;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Text</span>&gt;Olá, {nome}!<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;gap:10px;width:100%"><div style="border:1px solid #333;padding:8px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:#222">Ana</p></div><p style="font-family:Arial,sans-serif;margin:0;font-size:28px">Olá, Ana!</p></div></div><div class="card bl-orange" style=""><p class="sub"><b>onChangeText</b> chama setNome a cada letra digitada.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-orange">07</p></div>
+
+</section>
+
+<section id="pausa1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa1)"/></svg>
+<div class="head"><p class="kicker t-orange">Pausa · todo mundo junto</p><h2 class="title">Seu olá aparece?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-orange"><p class="bn">✓</p></div><p class="txt">TextInput importado.</p></div><div class="nrow"><div class="badge bg-orange"><p class="bn">✓</p></div><p class="txt">value e onChangeText ligados ao estado.</p></div><div class="nrow"><div class="badge bg-orange"><p class="bn">✓</p></div><p class="txt">O nome aparece enquanto digita.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 1</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-orange">08</p></div>
+
+</section>
+
+<section id="sec2" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec2)"/></svg>
+<p class="kicker tl-cyan">Parte 02</p>
+<p class="wordmark tl-cyan">7+8</p>
+<h2 class="div-title">Números</h2>
+<p class="div-sub">O que vem da caixa é texto.</p>
+
+</section>
+
+<section id="texto-numero">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-texto-numero"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-texto-numero)"/></svg>
+<div class="head"><p class="kicker t-cyan">Números · a pegadinha</p><h2 class="title">7 mais 8 deu 78?</h2></div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px"><div class="editor" style="width:760px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">errado.js</p></div><div class="ebody"><p class="ln"><span class="st">'7'</span> + <span class="st">'8'</span></p></div></div>
+<div class="console" style="width:760px"><p class="clabel tl-orange">▶ Resultado</p><p class="cout">78</p></div><p class="sub">Texto + texto = junta os textos.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="editor" style="width:760px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">certo.js</p></div><div class="ebody"><p class="ln">Number(<span class="st">'7'</span>) + Number(<span class="st">'8'</span>)</p></div></div>
+<div class="console" style="width:760px"><p class="clabel tl-green">▶ Resultado</p><p class="cout">15</p></div><p class="sub">Number() transforma o texto em número.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">10</p></div>
+
+</section>
+
+<section id="soma">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-soma"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-soma)"/></svg>
+<div class="head"><p class="kicker t-cyan">Números · a soma</p><h2 class="title">Duas caixas e um resultado</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> soma = Number(a) + Number(b);</p><p class="ln">&nbsp;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Text</span>&gt;Soma: {soma}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;gap:10px;width:100%"><div style="border:1px solid #333;padding:8px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:#222">7</p></div><div style="border:1px solid #333;padding:8px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:#222">8</p></div><p style="font-family:Arial,sans-serif;margin:0;font-size:28px">Soma: 15</p></div></div><div class="card bl-cyan" style=""><p class="sub">keyboardType="numeric" abre o teclado de números no celular.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">11</p></div>
+
+</section>
+
+<section id="pausa2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa2)"/></svg>
+<div class="head"><p class="kicker t-cyan">Pausa · todo mundo junto</p><h2 class="title">Sua soma deu certo?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">Dois useState com ''.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">Number() nos dois valores.</p></div><div class="nrow"><div class="badge bg-cyan"><p class="bn">✓</p></div><p class="txt">7 e 8 dá 15, e não 78.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 2</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-cyan">12</p></div>
+
+</section>
+
+<section id="sec3" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec3)"/></svg>
+<p class="kicker tl-pink">Parte 03</p>
+<p class="wordmark tl-pink">?:</p>
+<h2 class="div-title">Média</h2>
+<p class="div-sub">Aprovado ou reprovado.</p>
+
+</section>
+
+<section id="ternario">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-ternario"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-ternario)"/></svg>
+<div class="head"><p class="kicker t-pink">Média · o ternário</p><h2 class="title">Uma pergunta, duas respostas</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> situacao = media &gt;= <span class="nu">6</span></p><p class="ln">&nbsp;&nbsp;? <span class="st">'Aprovado'</span></p><p class="ln">&nbsp;&nbsp;: <span class="st">'Reprovado'</span>;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px"><div class="console" style="width:616px"><p class="clabel tl-pink">▶ Testando</p><p class="cout">media = 8  → Aprovado</p><p class="cout">media = 6  → Aprovado</p><p class="cout">media = 4  → Reprovado</p></div><div class="card bl-pink" style=""><p class="sub">Leia assim: a média é maior ou igual a 6? <b>Se sim</b>, Aprovado. <b>Se não</b>, Reprovado.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-pink">14</p></div>
+
+</section>
+
+<section id="calculadora">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-calculadora"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-calculadora)"/></svg>
+<div class="head"><p class="kicker t-pink">Média · a calculadora</p><h2 class="title">Juntando tudo</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1100px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> media = (Number(n1) + Number(n2)) / <span class="nu">2</span>;</p><p class="ln"><span class="kw">const</span> situacao = media &gt;= <span class="nu">6</span> ? <span class="st">'Aprovado'</span> : <span class="st">'Reprovado'</span>;</p><p class="ln">&nbsp;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Text</span>&gt;Média: {media}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln"><span class="pu">&lt;</span><span class="va">Text</span>&gt;{situacao}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:516px"><div style="width:360px;height:420px;border:10px solid #2E2E2E;border-radius:36px;background:#FFFFFF;padding:24px;box-sizing:border-box;display:flex;"><div style="display:flex;flex-direction:column;gap:10px;width:100%"><div style="border:1px solid #333;padding:8px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:#222">7</p></div><div style="border:1px solid #333;padding:8px"><p style="font-family:Arial,sans-serif;margin:0;font-size:18px;color:#222">5</p></div><p style="font-family:Arial,sans-serif;margin:0;font-size:24px">Média: 6</p><p style="font-family:Arial,sans-serif;margin:0;font-size:24px">Aprovado</p></div></div><div class="card bl-pink" style=""><p class="sub">Os parênteses fazem a soma antes da divisão.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-pink">15</p></div>
+
+</section>
+
+<section id="vez3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-vez3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-vez3)"/></svg>
+<div class="head"><p class="kicker t-pink">Sua vez · 8 min no Snack</p><h2 class="title">Sua calculadora</h2></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">1</p></div><p class="sub">Abra o <b>Código 3</b> do kit.</p></div></div><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">2</p></div><p class="sub">Teste com as suas notas.</p></div></div><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">3</p></div><p class="sub">Troque a média para aprovar com 7.</p></div></div><div class="card bl-pink" style="padding:20px 28px"><div class="nrow"><div class="badge bg-pink"><p class="bn">4</p></div><p class="sub">Extra: troque “Aprovado” por “Passou!”.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-pink">16</p></div>
+
+</section>
+
+<section id="pausa3">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pausa3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pausa3)"/></svg>
+<div class="head"><p class="kicker t-pink">Pausa · todo mundo junto</p><h2 class="title">Sua calculadora funciona?</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;width:1000px"><p class="sub">Confira na sua tela:</p><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">Duas caixas com Number().</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">A média com parênteses.</p></div><div class="nrow"><div class="badge bg-pink"><p class="bn">✓</p></div><p class="txt">Aprovado ou Reprovado aparecendo.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:616px">
+<div class="card bl-orange" style=""><p class="h3">Não deu?</p><p class="sub">Peça ajuda à sua dupla.</p><p class="sub">Ainda não? Copie o <b>Código 3</b> do kit e cole no App.js.</p></div>
+<div class="card bl-ink" style=""><p class="sub">Levante a mão: polegar para cima se deu certo, para o lado se deu mais ou menos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-pink">17</p></div>
+
+</section>
+
+<section id="sec4" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec4"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec4)"/></svg>
+<p class="kicker tl-violet">Parte 04</p>
+<p class="wordmark tl-violet">N2</p>
+<h2 class="div-title">Revisão</h2>
+<p class="div-sub">O que cai na prova.</p>
+
+</section>
+
+<section id="revisao">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-revisao"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-revisao)"/></svg>
+<div class="head"><p class="kicker t-violet">Revisão · N2</p><h2 class="title">O que cai na N2</h2></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div class="card bl-orange" style=""><p class="kicker t-orange" style="margin:0 0 8px">Aula 06</p><p class="sub">style, StyleSheet, Image, flexDirection, justifyContent, alignItems</p></div><div class="card bl-cyan" style=""><p class="kicker t-cyan" style="margin:0 0 8px">Aula 07</p><p class="sub">borderRadius, ScrollView</p></div><div class="card bl-pink" style=""><p class="kicker t-pink" style="margin:0 0 8px">Aula 08</p><p class="sub">useState, set, Button, onPress com () =></p></div><div class="card bl-violet" style=""><p class="kicker t-violet" style="margin:0 0 8px">Aula 09</p><p class="sub">TextInput, onChangeText, Number(), ternário</p></div></div>
+<div class="card bl-ink" style="margin-top:32px"><p class="sub">10 objetivas, 1,0 ponto cada. Sem computador: leia o código e diga o que aparece.</p></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-violet">19</p></div>
+
+</section>
+
+<section id="pratica">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-pratica"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-pratica)"/></svg>
+<div class="head"><p class="kicker t-green">Mão na massa · no Snack</p><h2 class="title">Exercícios em três degraus</h2></div>
+<div style="display:grid;grid-template-columns:820px 820px;gap:18px 24px"><div class="card bl-orange" style="padding:18px 24px"><p class="kicker t-orange" style="font-size:24px;margin:0 0 6px">Revisão · Aula 06</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-orange"><p class="bn">1</p></div><p class="sub">Para pôr caixas lado a lado, uso flexDirection: '______'.</p></div></div><div class="card bl-cyan" style="padding:18px 24px"><p class="kicker t-cyan" style="font-size:24px;margin:0 0 6px">Revisão · Aula 07</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="sub">Lista grande que rola: troco View por ______.</p></div></div><div class="card bl-pink" style="padding:18px 24px"><p class="kicker t-pink" style="font-size:24px;margin:0 0 6px">Revisão · Aula 08</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-pink"><p class="bn">3</p></div><p class="sub">Em useState(0), o 0 é ______.</p></div></div><div class="card bl-violet" style="padding:18px 24px"><p class="kicker t-violet" style="font-size:24px;margin:0 0 6px">Revisão · Aula 09</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">4</p></div><p class="sub">'4' + '4' dá ______. Number('4') + Number('4') dá ______.</p></div></div><div class="card bl-green" style="padding:18px 24px"><p class="kicker t-green" style="font-size:24px;margin:0 0 6px">Degrau 3 · do zero</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">5</p></div><p class="sub">Conversor: digite um valor em reais e mostre o dobro.</p></div></div><div class="card bl-green" style="padding:18px 24px"><p class="kicker t-green" style="font-size:24px;margin:0 0 6px">Degrau 3 · desafio</p><div class="nrow" style="align-items:flex-start"><div class="badge bg-green"><p class="bn-d">6</p></div><p class="sub">Digite a idade e mostre “Maior de idade” ou “Menor de idade”.</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-green">20</p></div>
+
+</section>
+
+<section id="resumo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-resumo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-resumo)"/></svg>
+<div class="head"><p class="kicker t-green">Aula 09 · resumo</p><h2 class="title">O que levamos de hoje</h2></div>
+<div style="display:grid;grid-template-columns:820px 820px;gap:24px"><div class="card bl-orange" style=""><p class="h3">TextInput</p><p class="sub">Caixa para digitar.</p><p class="chip-code" style="align-self:flex-start">onChangeText={setNome}</p></div><div class="card bl-cyan" style=""><p class="h3">Number()</p><p class="sub">Texto vira número.</p><p class="chip-code" style="align-self:flex-start">Number('7')</p></div><div class="card bl-pink" style=""><p class="h3">Ternário</p><p class="sub">Se sim, se não.</p><p class="chip-code" style="align-self:flex-start">media >= 6 ? ... : ...</p></div><div class="card bl-violet" style=""><p class="h3">N2</p><p class="sub">Aulas 06 a 09.</p><p class="chip-code" style="align-self:flex-start">10 objetivas</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 09</p><p class="foot-n t-green">21</p></div>
+
+</section>
+
+<section id="proxima" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-proxima"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-proxima)"/></svg>
+<p class="kicker tl-green">Aula 10 · N2</p>
+<h2 class="div-title">Próxima aula: avaliação N2</h2>
+<div style="display:flex;flex-direction:column;gap:24px;margin-top:24px;width:1500px"><div class="nrow"><div class="badge bg-green"><p class="bn-d">1</p></div><p class="div-sub" style="color:#E9E1D4">10 questões objetivas sobre as Aulas 06 a 09.</p></div><div class="nrow"><div class="badge bg-green"><p class="bn-d">2</p></div><p class="div-sub" style="color:#E9E1D4">Traga caneta azul ou preta.</p></div><div class="nrow"><div class="badge bg-green"><p class="bn-d">3</p></div><p class="div-sub" style="color:#E9E1D4">Estude pelos exercícios e pelas folhas de consulta.</p></div></div>
+
+</section>
+
+<section id="obrigado" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">&lt;Text&gt;</p><p class="paper-code">&nbsp;&nbsp;Até a próxima!</p><p class="paper-code">&lt;/Text&gt;</p><p class="paper-num" style="margin-top:56px">:)</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-obrigado"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-obrigado)"/></svg>
+<div style="display:flex;flex-direction:column;gap:24px;width:1060px">
+<h2 class="cv-title" style="font-size:150px">Obrigado!</h2>
+<p class="cv-sub">Dúvidas?</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div></div>
+
+</section>
+
+</div></div>
+<div class="v-prog" aria-hidden="true"><i id="v-prog"></i></div>
+<nav class="v-barra" aria-label="Navegação dos slides">
+  <button class="v-btn" type="button" id="v-ant" aria-label="Slide anterior"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg></button>
+  <p class="v-cont" id="v-cont" aria-live="polite">1 / 23</p>
+  <button class="v-btn v-btn-p" type="button" id="v-prox" aria-label="Próximo slide"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg></button>
+  <button class="v-btn v-txt" type="button" id="v-ver-grade" aria-label="Ver todos os slides" title="Todos os slides (G)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Todos</span></button>
+</nav>
+<div class="v-grade" id="v-grade" hidden>
+  <div class="v-grade-topo"><p>Todos os slides</p><button class="v-btn" type="button" id="v-fecha-grade" aria-label="Fechar">✕</button></div>
+  <div class="v-grade-lista" id="v-grade-lista"></div>
+</div>
+<p class="v-girar" id="v-girar">Gire o celular para ver os slides maiores.</p>
+<script>window.DECK = {"secoes": [{"n": 1, "nome": "Abertura, aquecimento e kit de códigos"}, {"n": 6, "nome": "TextInput"}, {"n": 9, "nome": "Texto e número"}, {"n": 13, "nome": "Calculadora de média"}, {"n": 18, "nome": "Revisão para a N2"}, {"n": 20, "nome": "Exercícios e fechamento"}], "titulos": ["Formulários", "O que você vai saber ao final da aula", "O que aparece?", "O que aparece?", "Deu erro? Tem código pronto", "TextInput", "O que digita aparece embaixo", "Seu olá aparece?", "Números", "7 mais 8 deu 78?", "Duas caixas e um resultado", "Sua soma deu certo?", "Média", "Uma pergunta, duas respostas", "Juntando tudo", "Sua calculadora", "Sua calculadora funciona?", "Revisão", "O que cai na N2", "Exercícios em três degraus", "O que levamos de hoje", "Próxima aula: avaliação N2", "Obrigado!"]};</script>
+<script src="../../assets/slides.js"></script>
+
+</body>
+</html>

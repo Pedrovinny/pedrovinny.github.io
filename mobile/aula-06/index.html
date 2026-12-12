@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 06 · Estilo e layout · Programação Mobile</title>
+<meta name="description" content="Deixando a tela bonita e organizada">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232E2E2E'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%236B8E23'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%236B8E23'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%236B8E23'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23C0504A'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="../../"><span class="marca-q" aria-hidden="true"><i></i><i></i><i></i><i class="r"></i></span><span class="marca-t">Prof. Pedro Dias</span></a>
+    <nav class="topo-nav" aria-label="Disciplinas"><a href="../../mobile/" aria-current="page" style="--acc:#6B8E23">Programação Mobile</a><a href="../../web/" style="--acc:#3B5998">Desenvolvimento Web</a><a href="../../poo-java/" style="--acc:#A84700">POO em Java</a></nav>
+    <button class="tema" type="button" data-tema aria-label="Alternar tema claro ou escuro"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main id="conteudo">
+
+<nav class="migalhas" aria-label="Caminho"><a href="../../">Início</a><span>/</span><a href="../">Programação Mobile</a><span>/</span><b>Aula 06</b></nav>
+<section class="aula-hero" style="--acc:#6B8E23">
+  <p class="aula-num" aria-hidden="true">06</p>
+  <div class="aula-txt">
+    <p class="kicker">Aula 06 · 1º bimestre · Programação Mobile</p>
+    <h1 class="titulo">Estilo e layout</h1>
+    <p class="lead">Deixando a tela bonita e organizada</p>
+    <div class="acoes"><a class="btn escuro" href="slides.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg> Abrir os slides <small>25</small></a><a class="btn" href="#codigos"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg> Códigos prontos</a><a class="btn" href="#materiais"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 21h16"/></svg> Para baixar</a></div>
+  </div>
+</section>
+<div class="aula-grade"><a class="previa" href="slides.html" aria-label="Abrir os slides da aula"><span class="previa-q"><iframe src="slides.html?capa" title="Capa dos slides" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span><span class="previa-b"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg> Abrir slides</span></a><div class="objetivos"><span class="fita"></span><p class="obj-t">Nesta aula você vai</p><ol><li>Mudar tamanho, cor e espaço com style.</li><li>Organizar os estilos com StyleSheet.</li><li>Mostrar uma imagem da internet.</li><li>Colocar caixas lado a lado e no centro com Flexbox.</li></ol></div></div>
+<section class="bloco" id="mapa"><h2 class="secao"><span>Mapa da aula</span></h2><ol class="mapa"><li><a href="slides.html#/1"><span class="mapa-n">1</span><span class="mapa-t">Abertura, aquecimento e kit de códigos</span><span class="mapa-f">slides 1–5</span></a></li><li><a href="slides.html#/6"><span class="mapa-n">2</span><span class="mapa-t">Estilo e StyleSheet</span><span class="mapa-f">slides 6–11</span></a></li><li><a href="slides.html#/12"><span class="mapa-n">3</span><span class="mapa-t">Imagem</span><span class="mapa-f">slides 12–14</span></a></li><li><a href="slides.html#/15"><span class="mapa-n">4</span><span class="mapa-t">Flexbox</span><span class="mapa-f">slides 15–21</span></a></li><li><a href="slides.html#/22"><span class="mapa-n">5</span><span class="mapa-t">Exercícios e fechamento</span><span class="mapa-f">slides 22–25</span></a></li></ol></section>
+<section class="bloco" id="codigos"><h2 class="secao"><span>Códigos prontos</span></h2><p class="dica">Deu erro e você não acha onde? Copie o código pronto da etapa, cole no App.js do Snack (apague o que estava lá antes) e siga a aula com a turma. Depois, com calma, compare com o seu para achar a diferença.</p><div class="cods">
+<article class="cod" id="codigo-1">
+  <div class="cod-topo"><span class="luzes" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="cod-n">Código 1 · Textos com StyleSheet</h3></div>
+  <p class="cod-q"><b>Quando usar:</b> Pausa 1, depois de estilo.</p>
+  <pre class="cod-corpo"><code><span class="k">import</span> { StyleSheet, Text, View } <span class="k">from</span> <span class="s">&#x27;react-native&#x27;</span>;
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> <span class="f">App</span>() {
+  <span class="k">return</span> (
+    <span class="p">&lt;</span><span class="t">View</span> style={styles.tela}&gt;
+      <span class="p">&lt;</span><span class="t">Text</span> style={styles.titulo}&gt;Turma do 3º ano<span class="p">&lt;/</span><span class="t">Text</span>&gt;
+      <span class="p">&lt;</span><span class="t">Text</span> style={styles.texto}&gt;IFAM Humaitá<span class="p">&lt;/</span><span class="t">Text</span>&gt;
+    <span class="p">&lt;/</span><span class="t">View</span>&gt;
+  );
+}
+
+<span class="k">const</span> styles = StyleSheet.<span class="f">create</span>({
+  tela: { padding: <span class="n">40</span> },
+  titulo: { fontSize: <span class="n">28</span>, color: <span class="s">&#x27;red&#x27;</span> },
+  texto: { fontSize: <span class="n">18</span> },
+});</code></pre>
+  <div class="cod-acoes"><button class="btn-c" type="button" data-copiar><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V4a1 1 0 0 1 1-1h10"/></svg> <span>Copiar código</span></button><a class="btn-c" href="https://snack.expo.dev/?platform=web&amp;name=Aula%2006%20-%20Codigo%201&amp;code=import%20%7B%20StyleSheet%2C%20Text%2C%20View%20%7D%20from%20%27react-native%27%3B%0A%0Aexport%20default%20function%20App%28%29%20%7B%0A%20%20return%20%28%0A%20%20%20%20%3CView%20style%3D%7Bstyles.tela%7D%3E%0A%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.titulo%7D%3ETurma%20do%203%C2%BA%20ano%3C%2FText%3E%0A%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.texto%7D%3EIFAM%20Humait%C3%A1%3C%2FText%3E%0A%20%20%20%20%3C%2FView%3E%0A%20%20%29%3B%0A%7D%0A%0Aconst%20styles%20%3D%20StyleSheet.create%28%7B%0A%20%20tela%3A%20%7B%20padding%3A%2040%20%7D%2C%0A%20%20titulo%3A%20%7B%20fontSize%3A%2028%2C%20color%3A%20%27red%27%20%7D%2C%0A%20%20texto%3A%20%7B%20fontSize%3A%2018%20%7D%2C%0A%7D%29%3B" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg> Abrir no Snack</a></div>
+</article>
+<article class="cod" id="codigo-2">
+  <div class="cod-topo"><span class="luzes" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="cod-n">Código 2 · Imagem da internet</h3></div>
+  <p class="cod-q"><b>Quando usar:</b> Pausa 2, depois de Image.</p>
+  <pre class="cod-corpo"><code><span class="k">import</span> { Image, Text, View } <span class="k">from</span> <span class="s">&#x27;react-native&#x27;</span>;
+
+<span class="k">const</span> link = <span class="s">&#x27;https://reactnative.dev/img/tiny_logo.png&#x27;</span>;
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> <span class="f">App</span>() {
+  <span class="k">return</span> (
+    <span class="p">&lt;</span><span class="t">View</span> style={{ padding: <span class="n">40</span> }}&gt;
+      <span class="p">&lt;</span><span class="t">Image</span> source={{ uri: link }} style={{ width: <span class="n">100</span>, height: <span class="n">100</span> }} /&gt;
+      <span class="p">&lt;</span><span class="t">Text</span>&gt;Logo do React Native<span class="p">&lt;/</span><span class="t">Text</span>&gt;
+    <span class="p">&lt;/</span><span class="t">View</span>&gt;
+  );
+}</code></pre>
+  <div class="cod-acoes"><button class="btn-c" type="button" data-copiar><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V4a1 1 0 0 1 1-1h10"/></svg> <span>Copiar código</span></button><a class="btn-c" href="https://snack.expo.dev/?platform=web&amp;name=Aula%2006%20-%20Codigo%202&amp;code=import%20%7B%20Image%2C%20Text%2C%20View%20%7D%20from%20%27react-native%27%3B%0A%0Aconst%20link%20%3D%20%27https%3A%2F%2Freactnative.dev%2Fimg%2Ftiny_logo.png%27%3B%0A%0Aexport%20default%20function%20App%28%29%20%7B%0A%20%20return%20%28%0A%20%20%20%20%3CView%20style%3D%7B%7B%20padding%3A%2040%20%7D%7D%3E%0A%20%20%20%20%20%20%3CImage%20source%3D%7B%7B%20uri%3A%20link%20%7D%7D%20style%3D%7B%7B%20width%3A%20100%2C%20height%3A%20100%20%7D%7D%20%2F%3E%0A%20%20%20%20%20%20%3CText%3ELogo%20do%20React%20Native%3C%2FText%3E%0A%20%20%20%20%3C%2FView%3E%0A%20%20%29%3B%0A%7D" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg> Abrir no Snack</a></div>
+</article>
+<article class="cod" id="codigo-3">
+  <div class="cod-topo"><span class="luzes" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="cod-n">Código 3 · Três caixas no centro (Flexbox)</h3></div>
+  <p class="cod-q"><b>Quando usar:</b> Pausa 3, depois de Flexbox.</p>
+  <pre class="cod-corpo"><code><span class="k">import</span> { StyleSheet, View } <span class="k">from</span> <span class="s">&#x27;react-native&#x27;</span>;
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> <span class="f">App</span>() {
+  <span class="k">return</span> (
+    <span class="p">&lt;</span><span class="t">View</span> style={styles.tela}&gt;
+      <span class="p">&lt;</span><span class="t">View</span> style={styles.caixa} /&gt;
+      <span class="p">&lt;</span><span class="t">View</span> style={styles.caixa} /&gt;
+      <span class="p">&lt;</span><span class="t">View</span> style={styles.caixa} /&gt;
+    <span class="p">&lt;/</span><span class="t">View</span>&gt;
+  );
+}
+
+<span class="k">const</span> styles = StyleSheet.<span class="f">create</span>({
+  tela: { flex: <span class="n">1</span>, flexDirection: <span class="s">&#x27;row&#x27;</span>, justifyContent: <span class="s">&#x27;center&#x27;</span>, alignItems: <span class="s">&#x27;center&#x27;</span> },
+  caixa: { width: <span class="n">80</span>, height: <span class="n">80</span>, margin: <span class="n">8</span>, backgroundColor: <span class="s">&#x27;orange&#x27;</span> },
+});</code></pre>
+  <div class="cod-acoes"><button class="btn-c" type="button" data-copiar><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V4a1 1 0 0 1 1-1h10"/></svg> <span>Copiar código</span></button><a class="btn-c" href="https://snack.expo.dev/?platform=web&amp;name=Aula%2006%20-%20Codigo%203&amp;code=import%20%7B%20StyleSheet%2C%20View%20%7D%20from%20%27react-native%27%3B%0A%0Aexport%20default%20function%20App%28%29%20%7B%0A%20%20return%20%28%0A%20%20%20%20%3CView%20style%3D%7Bstyles.tela%7D%3E%0A%20%20%20%20%20%20%3CView%20style%3D%7Bstyles.caixa%7D%20%2F%3E%0A%20%20%20%20%20%20%3CView%20style%3D%7Bstyles.caixa%7D%20%2F%3E%0A%20%20%20%20%20%20%3CView%20style%3D%7Bstyles.caixa%7D%20%2F%3E%0A%20%20%20%20%3C%2FView%3E%0A%20%20%29%3B%0A%7D%0A%0Aconst%20styles%20%3D%20StyleSheet.create%28%7B%0A%20%20tela%3A%20%7B%20flex%3A%201%2C%20flexDirection%3A%20%27row%27%2C%20justifyContent%3A%20%27center%27%2C%20alignItems%3A%20%27center%27%20%7D%2C%0A%20%20caixa%3A%20%7B%20width%3A%2080%2C%20height%3A%2080%2C%20margin%3A%208%2C%20backgroundColor%3A%20%27orange%27%20%7D%2C%0A%7D%29%3B" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg> Abrir no Snack</a></div>
+</article></div></section>
+<section class="bloco" id="materiais"><h2 class="secao"><span>Para baixar</span></h2><div class="pdfs"><a class="pdf" href="arquivos/aula-06-folha-de-consulta.pdf" download>
+  <span class="pdf-ic"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><polyline points="14 3 14 8 19 8"/><path d="M9 13h6M9 17h6"/></svg></span>
+  <span class="pdf-c"><b>Folha de consulta</b><small>Para deixar do lado do teclado durante a aula e nos exercícios.</small><small class="pdf-m">PDF · 1 página</small></span>
+  <span class="pdf-b"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 21h16"/></svg></span></a><a class="pdf" href="arquivos/aula-06-exercicios.pdf" download>
+  <span class="pdf-ic"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><polyline points="14 3 14 8 19 8"/><path d="M9 13h6M9 17h6"/></svg></span>
+  <span class="pdf-c"><b>Exercícios</b><small>Os exercícios em três degraus, para fazer no Snack.</small><small class="pdf-m">PDF · 1 página</small></span>
+  <span class="pdf-b"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 21h16"/></svg></span></a></div></section>
+<nav class="aula-nav" aria-label="Outras aulas"><a class="nav-ant" href="../aula-04/"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg><span><small>Aula anterior</small><b>04 · Componentes e JSX</b></span></a><a class="nav-prox" href="../aula-07/"><span><small>Próxima aula</small><b>07 · Telas estáticas</b></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg></a></nav>
+
+</main>
+<footer class="rodape">
+  <div class="rodape-in">
+    <p><b>Prof. Pedro Dias</b> · IFAM Campus Humaitá · 2027</p>
+    <p class="rodape-s">Material de apoio para os alunos. Dúvidas? Pergunte em sala.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+
+</body>
+</html>

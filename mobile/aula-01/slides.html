@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 01 · O que é programação mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body class="v-body">
+<header class="v-topo">
+  <a class="v-voltar" href="./"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg><span>Aula 01</span></a>
+  <p class="v-nome">O que é programação mobile<span id="v-sec"></span></p>
+  <button class="v-btn" type="button" id="v-tela" aria-label="Tela cheia" title="Tela cheia (F)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+<div class="v-palco" id="v-palco"><div class="v-deck" id="v-deck">
+<section id="cover" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">&lt;Text&gt;</p><p class="paper-code">&nbsp;&nbsp;Olá, Humaitá!</p><p class="paper-code">&lt;/Text&gt;</p><p class="paper-label">AULA</p><p class="paper-num" style="margin-top:4px">01</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<div class="tape tape-r" style="left:1620px;top:800px;width:220px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-cover"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-cover)"/></svg>
+<div style="display:flex;flex-direction:column;gap:28px;width:1100px">
+<p class="cv-kicker">Aula 01 · Programação para Dispositivos Móveis</p>
+<h1 class="cv-title">O que é programação mobile</h1>
+<p class="cv-sub">Aula inaugural: a disciplina, a história do celular e as ferramentas do ano</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;width:1100px"><p class="chip bg-pink chip-w">Acolhida</p><p class="chip bg-violet chip-w">A disciplina</p><p class="chip bg-orange chip-w">História do celular</p><p class="chip bg-cyan chip-w">Tecnologias</p><p class="chip bg-green chip-d">Ao vivo</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div>
+</div>
+
+</section>
+
+<section id="boasvindas" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-boasvindas"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-boasvindas)"/></svg>
+<p class="kicker tl-pink">Acolhida</p>
+<p class="wordmark tl-pink">{ olá! }</p>
+<h2 class="div-title">Prazer revê-los!</h2>
+<p class="div-sub">3º ano de Informática. Neste ano, o programa que vocês escreverem vai rodar no próprio celular.</p>
+
+</section>
+
+<section id="objetivos">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-objetivos"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-objetivos)"/></svg>
+<div class="head"><p class="kicker t-violet">Aula 01 · objetivos e roteiro</p><h2 class="title">O que vamos fazer hoje</h2></div>
+<div style="display:flex;gap:64px">
+<div style="display:flex;flex-direction:column;gap:28px;width:720px">
+<div class="nrow"><div class="badge bg-violet"><p class="bn">1</p></div><p class="txt">Conhecer a disciplina, as provas e os combinados do ano.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt">Entender como o celular e os apps evoluíram.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">3</p></div><p class="txt">Saber com quais ferramentas vamos criar apps.</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;width:880px">
+<div class="card bl-pink" style="padding:18px 28px;gap:4px"><p class="h3">Vocês e o celular</p><p class="small">Dinâmica dos 3 apps</p></div>
+<div class="card bl-violet" style="padding:18px 28px;gap:4px"><p class="h3">A disciplina</p><p class="small">Ementa, provas e combinados</p></div>
+<div class="card bl-orange" style="padding:18px 28px;gap:4px"><p class="h3">A história do celular</p><p class="small">Jogo da linha do tempo</p></div>
+<div class="card bl-cyan" style="padding:18px 28px;gap:4px"><p class="h3">Tecnologias e app ao vivo</p><p class="small">Mito ou verdade e Snack</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">03</p></div>
+
+</section>
+
+<section id="dinamica1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-dinamica1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-dinamica1)"/></svg>
+<div class="head"><p class="kicker t-pink">Vocês e o celular</p><h2 class="title">Dinâmica 01 · Meu celular em 3 apps</h2></div>
+<p class="sub" style="margin-bottom:40px">Num papel, sem colocar o nome, escreva:</p>
+<div style="display:flex;flex-direction:column;gap:36px">
+<div class="nrow"><div class="badge bg-pink"><p class="bn">1</p></div><p class="txt">Os 3 apps que você mais usa.</p></div>
+<div class="nrow"><div class="badge bg-pink"><p class="bn">2</p></div><p class="txt">Um app que você acha ruim, e por quê.</p></div>
+<div class="nrow"><div class="badge bg-pink"><p class="bn">3</p></div><p class="txt">Um app que você queria que existisse em Humaitá.</p></div>
+</div>
+<div class="card bl-pink" style="margin-top:56px"><p class="txt">O professor recolhe os papéis, embaralha e lê alguns em voz alta.</p></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-pink">04</p></div>
+
+</section>
+
+<section id="sec1" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec1)"/></svg>
+<p class="kicker tl-violet">Parte 01</p>
+<p class="wordmark tl-violet">ementa</p>
+<h2 class="div-title">A disciplina</h2>
+<p class="div-sub">O que vamos estudar, como vai ser a nota e os combinados.</p>
+
+</section>
+
+<section id="disciplina">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-disciplina"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-disciplina)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · em números</p><h2 class="title">Programação para Dispositivos Móveis</h2></div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<img src="img/capa-do-ppc.png" alt="Capa do Projeto Pedagógico do Curso Técnico de Nível Médio em Informática na Forma Integrada, IFAM Campus Humaitá, 2020" style="width:396px;height:560px;object-fit:contain;border:2px solid #2E2E2E;box-shadow:10px 10px 0 #2E2E2E;flex:none">
+<div style="display:flex;flex-direction:column;gap:24px;width:1212px">
+<p class="sub">Técnico de Nível Médio em Informática · forma integrada · 3º ano · PPC de 2020</p>
+<div style="display:flex;gap:24px">
+<div class="num-card" style="width:282px"><p class="bnum t-violet">120h</p><p class="small">no ano</p></div>
+<div class="num-card" style="width:282px"><p class="bnum">60h</p><p class="small">de teoria</p></div>
+<div class="num-card" style="width:282px"><p class="bnum">60h</p><p class="small">de prática</p></div>
+<div class="num-card" style="width:282px"><p class="bnum">3h</p><p class="small">por semana</p></div>
+</div>
+<div class="card bl-violet"><p class="txt"><b>Novidade deste ano:</b> em vez de Kotlin no Android Studio, vamos usar React Native e Expo, com o app rodando no seu celular.</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">06</p></div>
+
+</section>
+
+<section id="ementa">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-ementa"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-ementa)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · PPC</p><h2 class="title">Ementa e objetivos</h2></div>
+<div style="display:flex;gap:40px;align-items:stretch">
+<div class="card bl-violet" style="width:812px"><p class="h3">Ementa</p><p class="sub">Características dos dispositivos móveis; arquiteturas de aplicação móvel; infraestrutura móvel; projeto de interfaces para dispositivos móveis; programação de aplicações para clientes móveis; transferência de dados cliente-servidor.</p></div>
+<div class="card bl-violet" style="width:812px"><p class="h3">Objetivo geral</p><p class="sub">Proporcionar aos alunos a oportunidade de aprender a teoria e a prática para o domínio da programação para dispositivos móveis.</p><p class="h3" style="margin-top:8px">Objetivos específicos</p><p class="sub">Conhecer os conceitos e componentes de aplicações móveis; conhecer o processo de construção de uma aplicação móvel; desenvolver aplicações móveis com uma linguagem de programação.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">07</p></div>
+
+</section>
+
+<section id="conteudo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-conteudo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-conteudo)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · PPC</p><h2 class="title">Conteúdo programático</h2></div>
+<div style="display:grid;grid-template-columns:800px 800px;column-gap:64px;row-gap:28px;align-items:start">
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">1</p></div><p class="txt" style="padding-top:6px">Fundamentos da computação móvel: evolução, características, arquiteturas e infraestrutura</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">5</p></div><p class="txt" style="padding-top:6px">Componentes para formulários</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt" style="padding-top:6px">Projeto de interfaces para dispositivos móveis</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">6</p></div><p class="txt" style="padding-top:6px">Transferência de dados cliente-servidor</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">3</p></div><p class="txt" style="padding-top:6px">Programação de aplicações para clientes móveis</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">7</p></div><p class="txt" style="padding-top:6px">Persistência em dispositivos móveis</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">4</p></div><p class="txt" style="padding-top:6px">Eventos e exceções em dispositivos móveis</p></div>
+<div class="nrow" style="align-items:flex-start"><div class="badge bg-violet"><p class="bn">8</p></div><p class="txt" style="padding-top:6px">Prática em desenvolvimento de aplicações móveis</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">08</p></div>
+
+</section>
+
+<section id="bibliografia">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-bibliografia"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-bibliografia)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · PPC</p><h2 class="title">Bibliografia básica</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="width:522px;display:flex;flex-direction:column;gap:18px"><img src="img/android-in-action.jpg" alt="Capa do livro Android in Action, segunda edição" style="width:319px;height:400px;object-fit:contain;border:2px solid #2E2E2E;box-shadow:8px 8px 0 #2E2E2E"><p class="small">ABLESON, F.; SEN, R. <b>Android in action</b>. 2. ed. Manning Publications, 2011.</p></div>
+<div style="width:522px;display:flex;flex-direction:column;gap:18px"><img src="img/google-android-lecheta.jpg" alt="Capa do livro Google Android, de Ricardo R. Lecheta" style="width:283px;height:400px;object-fit:contain;border:2px solid #2E2E2E;box-shadow:8px 8px 0 #2E2E2E"><p class="small">LECHETA, Ricardo R. <b>Google Android</b>: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010.</p></div>
+<div style="width:522px;display:flex;flex-direction:column;gap:18px"><img src="img/building-android-apps-stark.jpg" alt="Capa do livro Building Android Apps with HTML, CSS, and JavaScript, de Jonathan Stark" style="width:305px;height:400px;object-fit:contain;border:2px solid #2E2E2E;box-shadow:8px 8px 0 #2E2E2E"><p class="small">STARK, J.; JEPSON, B. <b>Construindo aplicativos Android com HTML, CSS e JavaScript</b>. São Paulo: Novatec, 2012.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">09</p></div>
+
+</section>
+
+<section id="caminho">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-caminho"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-caminho)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · o ano</p><h2 class="title">O caminho do ano</h2></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:1664px">
+<div class="card bl-violet"><div class="nrow"><div class="badge bg-violet"><p class="bn">1º</p></div><p class="txt"><b>Telas e JavaScript</b>, tudo no navegador, pelo Snack.</p></div></div>
+<div class="card bl-violet"><div class="nrow"><div class="badge bg-violet"><p class="bn">2º</p></div><p class="txt"><b>Projeto no computador</b>, listas e navegação entre telas.</p></div></div>
+<div class="card bl-violet"><div class="nrow"><div class="badge bg-violet"><p class="bn">3º</p></div><p class="txt"><b>Dados</b> vindos da internet e guardados no aparelho.</p></div></div>
+<div class="card bl-violet"><div class="nrow"><div class="badge bg-violet"><p class="bn">4º</p></div><p class="txt"><b>Câmera, localização</b> e o projeto final em dupla.</p></div></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">10</p></div>
+
+</section>
+
+<section id="avaliacao">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-avaliacao"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-avaliacao)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · avaliação</p><h2 class="title">Como vai ser a nota</h2></div>
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:28px;width:820px">
+<div class="nrow"><div class="badge bg-violet"><p class="bn">1</p></div><p class="txt">Duas provas escritas por bimestre, de 0 a 10.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt">N1 na 5ª aula e N2 na 10ª aula do bimestre.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">3</p></div><p class="txt">Cada prova cobre o conteúdo desde a anterior.</p></div>
+<div class="editor" style="width:820px;margin-top:12px"><div class="ebar"><div class="light" style="background:#FF5F57"></div><div class="light" style="background:#FEBC2E"></div><div class="light" style="background:#28C840"></div><p class="fname">nota.js</p></div><div class="ebody"><p class="ln"><span class="kw">const</span> <span class="va">media</span> <span class="pu">=</span> (<span class="va">n1</span> <span class="pu">+</span> <span class="va">n2</span>) <span class="pu">/</span> <span class="nu">2</span>;</p></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;width:780px">
+<div class="tbl" style="width:780px">
+<div class="tr bg-violet"><div class="tc" style="width:180px"><p class="tx-h">N1</p></div><div class="tc" style="width:180px"><p class="tx-h">N2</p></div><div class="tc" style="width:420px"><p class="tx-h">Média</p></div></div>
+<div class="tr base"><div class="tc" style="width:180px"><p class="tx">10</p></div><div class="tc" style="width:180px"><p class="tx">10</p></div><div class="tc" style="width:420px"><p class="tx-b">(10 + 10) / 2 = 10</p></div></div>
+<div class="tr alt"><div class="tc" style="width:180px"><p class="tx">5</p></div><div class="tc" style="width:180px"><p class="tx">10</p></div><div class="tc" style="width:420px"><p class="tx-b">(5 + 10) / 2 = 7,5</p></div></div>
+<div class="tr base"><div class="tc" style="width:180px"><p class="tx">5</p></div><div class="tc" style="width:180px"><p class="tx">5</p></div><div class="tc" style="width:420px"><p class="tx-b">(5 + 5) / 2 = 5</p></div></div>
+</div>
+<p class="sub">Média para aprovação: [média mínima do IFAM]. Recuperação: [regra do IFAM].</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">11</p></div>
+
+</section>
+
+<section id="combinados">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-combinados"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-combinados)"/></svg>
+<div class="head"><p class="kicker t-violet">A disciplina · combinados</p><h2 class="title">Celular na aula: só para programar</h2></div>
+<div class="card bl-violet" style="margin-bottom:48px"><p class="txt">A Lei 15.100/2025 permite o celular em sala só para atividades pedagógicas. Nesta disciplina, ele é ferramenta de trabalho.</p></div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div class="nrow"><div class="badge bg-violet"><p class="bn">1</p></div><p class="txt">Fica guardado até a hora de testar o app.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">2</p></div><p class="txt">Na tela, só o Expo Go e o app da aula.</p></div>
+<div class="nrow"><div class="badge bg-violet"><p class="bn">3</p></div><p class="txt">Sem celular ou sem espaço nele? Trabalhe em dupla com um colega.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-violet">12</p></div>
+
+</section>
+
+<section id="sec2" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec2)"/></svg>
+<p class="kicker tl-orange">Parte 02</p>
+<p class="wordmark tl-orange">1973 → 2026</p>
+<h2 class="div-title">A história do celular</h2>
+<p class="div-sub">Do “tijolão” ao celular com inteligência artificial.</p>
+
+</section>
+
+<section id="dinamica2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-dinamica2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-dinamica2)"/></svg>
+<div class="head"><p class="kicker t-orange">A história do celular</p><h2 class="title">Dinâmica 02 · Quem acerta a ordem?</h2></div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div class="nrow"><div class="badge bg-orange"><p class="bn">1</p></div><p class="txt">Cada grupo recebe 12 cartões com momentos da história do celular, sem o ano.</p></div>
+<div class="nrow"><div class="badge bg-orange"><p class="bn">2</p></div><p class="txt">Vocês têm 10 minutos para colocar tudo em ordem, do mais antigo para o mais novo.</p></div>
+<div class="nrow"><div class="badge bg-orange"><p class="bn">3</p></div><p class="txt">O professor revela a ordem certa, um cartão por vez.</p></div>
+<div class="nrow"><div class="badge bg-orange"><p class="bn">4</p></div><p class="txt">Cada cartão no lugar certo vale 1 ponto. Ganha o grupo com mais pontos.</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-orange">14</p></div>
+
+</section>
+
+<section id="linha1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-linha1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-linha1)"/></svg>
+<div class="head"><p class="kicker t-orange">A história do celular · 1973 a 2000</p><h2 class="title">Do tijolão à cobrinha</h2></div>
+<div class="tl"><div class="tl-line"></div><div class="stop fragment"><div class="dot"></div><p class="year">1973</p><p class="stop-t">Primeira ligação</p><p class="stop-d">Martin Cooper, da Motorola, liga de uma rua de Nova York.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">1983</p><p class="stop-t">DynaTAC</p><p class="stop-d">O “tijolão”: primeiro celular à venda.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">1990</p><p class="stop-t">Celular no Brasil</p><p class="stop-d">Primeira rede de celular do país, no Rio de Janeiro.</p></div><div class="stop fragment"><div class="dot o"></div><p class="year t-orange">1994</p><p class="stop-t">IBM Simon</p><p class="stop-d">Tela de toque, agenda e e-mail: o primeiro smartphone.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">1997</p><p class="stop-t">Jogo da cobrinha</p><p class="stop-d">O Snake vem instalado no Nokia 6110.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">2000</p><p class="stop-t">Nokia 3310</p><p class="stop-d">O “indestrutível”: ligação, SMS e jogos.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-orange">15</p></div>
+
+</section>
+
+<section id="linha2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-linha2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-linha2)"/></svg>
+<div class="head"><p class="kicker t-orange">A história do celular · 2007 a 2026</p><h2 class="title">Do iPhone à inteligência artificial</h2></div>
+<div class="tl"><div class="tl-line"></div><div class="stop fragment"><div class="dot"></div><p class="year">2007</p><p class="stop-t">iPhone</p><p class="stop-d">Tela de toque grande e nenhum teclado.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">2008</p><p class="stop-t">App Store e Android</p><p class="stop-d">Nasce a loja de apps; chega o primeiro Android, o HTC Dream.</p></div><div class="stop fragment"><div class="dot o"></div><p class="year t-orange">2015</p><p class="stop-t">React Native</p><p class="stop-d">O Facebook lança a ferramenta que vamos usar no ano.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">2019</p><p class="stop-t">Celular dobrável</p><p class="stop-d">O Galaxy Fold leva a tela que dobra às lojas.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">2022</p><p class="stop-t">5G no Brasil</p><p class="stop-d">A rede começa a funcionar em Brasília.</p></div><div class="stop fragment"><div class="dot"></div><p class="year">2026</p><p class="stop-t">Android 17 e iOS 27</p><p class="stop-d">Assistentes com inteligência artificial dentro do sistema.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-orange">16</p></div>
+
+</section>
+
+<section id="geracoes">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-geracoes"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-geracoes)"/></svg>
+<div class="head"><p class="kicker t-orange">A história do celular · a rede</p><h2 class="title">De 1G a 5G: o que cada geração trouxe</h2></div>
+<div style="display:flex;gap:24px;align-items:stretch">
+<div class="card bl-orange" style="width:314px"><p class="bnum">1G</p><p class="txt">Só voz, analógica.</p></div>
+<div class="card bl-orange" style="width:314px"><p class="bnum">2G</p><p class="txt">Chega o SMS.</p></div>
+<div class="card bl-orange" style="width:314px"><p class="bnum">3G</p><p class="txt">Internet no celular.</p></div>
+<div class="card bl-orange" style="width:314px"><p class="bnum">4G</p><p class="txt">Rápida o bastante para vídeo.</p></div>
+<div class="card bl-orange" style="width:314px"><p class="bnum t-orange">5G</p><p class="txt">Mais velocidade e menos atraso.</p></div>
+</div>
+<p class="sub" style="margin-top:48px">O celular deixou de ser telefone e virou um computador de bolso. Quem faz ele ser útil são os apps.</p>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-orange">17</p></div>
+
+</section>
+
+<section id="sec3" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec3)"/></svg>
+<p class="kicker tl-cyan">Parte 03</p>
+<p class="wordmark tl-cyan">&lt;App /&gt;</p>
+<h2 class="div-title">As tecnologias</h2>
+<p class="div-sub">Com o que se faz um app, e com o que nós vamos fazer.</p>
+
+</section>
+
+<section id="plataformas">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-plataformas"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-plataformas)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · sistemas</p><h2 class="title">Android x iOS</h2></div>
+<div style="display:flex;gap:40px;align-items:stretch">
+<div class="card bl-cyan" style="width:520px;justify-content:center"><p class="bnum t-cyan">79%</p><p class="txt">dos celulares no Brasil usam Android.</p><p class="small">StatCounter, setembro de 2026</p></div>
+<div class="card bl-ink" style="width:532px"><p class="h3">Android</p><p class="txt">Google · código aberto</p><p class="txt">Linguagem nativa: Kotlin</p><p class="txt">Ferramenta: Android Studio</p><p class="txt">Loja: Google Play</p></div>
+<div class="card bl-ink" style="width:532px"><p class="h3">iOS</p><p class="txt">Apple · código fechado</p><p class="txt">Linguagem nativa: Swift</p><p class="txt">Ferramenta: Xcode, só no Mac</p><p class="txt">Loja: App Store</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">19</p></div>
+
+</section>
+
+<section id="tres-formas">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-tres-formas"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-tres-formas)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · formas de fazer</p><h2 class="title">Um app, três caminhos</h2></div>
+<div style="display:flex;gap:40px;align-items:stretch">
+<div class="card bl-ink" style="width:528px"><p class="h3">Nativo</p><p class="sub">Um código para cada sistema, na linguagem oficial dele.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">Kotlin · Swift</p></div>
+<div class="card bl-ink" style="width:528px"><p class="h3">Híbrido</p><p class="sub">Um site guardado dentro de um app. Fácil de fazer, mas costuma ser mais lento.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">Ionic · Cordova</p></div>
+<div class="card bl-cyan" style="width:528px"><p class="h3">Multiplataforma</p><p class="sub">Um código só, que vira app de Android e de iPhone.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">React Native · Flutter</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">20</p></div>
+
+</section>
+
+<section id="por-que-multi">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-por-que-multi"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-por-que-multi)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · a nossa escolha</p><h2 class="title">Por que não o Android Studio?</h2></div>
+<div class="tbl" style="width:1664px">
+<div class="tr bg-ink"><div class="tc" style="width:360px"><p class="tx-h">&nbsp;</p></div><div class="tc" style="width:652px"><p class="tx-h">Kotlin no Android Studio</p></div><div class="tc bg-cyan" style="width:652px"><p class="tx-hd">React Native + Expo</p></div></div>
+<div class="tr base"><div class="tc" style="width:360px"><p class="tx-b">Linguagem</p></div><div class="tc" style="width:652px"><p class="tx">Kotlin ou Java</p></div><div class="tc" style="width:652px"><p class="tx">JavaScript</p></div></div>
+<div class="tr alt"><div class="tc" style="width:360px"><p class="tx-b">Sistemas</p></div><div class="tc" style="width:652px"><p class="tx">Só Android</p></div><div class="tc" style="width:652px"><p class="tx">Android e iPhone com o mesmo código</p></div></div>
+<div class="tr base"><div class="tc" style="width:360px"><p class="tx-b">Computador</p></div><div class="tc" style="width:652px"><p class="tx">8 GB de RAM só para a IDE; 16 GB com o emulador</p></div><div class="tc" style="width:652px"><p class="tx">Navegador e Node.js</p></div></div>
+<div class="tr alt"><div class="tc" style="width:360px"><p class="tx-b">Onde testar</p></div><div class="tc" style="width:652px"><p class="tx">Emulador ou celular no cabo</p></div><div class="tc" style="width:652px"><p class="tx">No celular, lendo um QR code</p></div></div>
+</div>
+<p class="sub" style="margin-top:36px">O Kotlin continua forte no mercado. No fim do ano, vamos ver como seria o mesmo app no Android nativo.</p>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">21</p></div>
+
+</section>
+
+<section id="react-native">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-react-native"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-react-native)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · React Native</p><h2 class="title">Um código, dois celulares</h2></div>
+<img src="img/logo-react-native.png" alt="Logo do React Native" style="position:absolute;left:1604px;top:80px;width:188px;height:185px;object-fit:contain;background:#FFFFFF;padding:10px;border:2px solid #2E2E2E">
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:900px"><div class="ebar"><div class="light" style="background:#FF5F57"></div><div class="light" style="background:#FEBC2E"></div><div class="light" style="background:#28C840"></div><p class="fname">App.js</p></div><div class="ebody">
+<p class="ln"><span class="kw">import</span> { <span class="va">Text</span>, <span class="va">View</span> } <span class="kw">from</span> <span class="st">'react-native'</span>;</p>
+<p class="ln">&nbsp;</p>
+<p class="ln"><span class="kw">export default function</span> <span class="fn">App</span>() {</p>
+<p class="ln">&nbsp;&nbsp;<span class="kw">return</span> (</p>
+<p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">View</span><span class="pu">&gt;</span></p>
+<p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span><span class="pu">&gt;</span>Olá, Humaitá!<span class="pu">&lt;/</span><span class="va">Text</span><span class="pu">&gt;</span></p>
+<p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;/</span><span class="va">View</span><span class="pu">&gt;</span></p>
+<p class="ln">&nbsp;&nbsp;);</p>
+<p class="ln">}</p>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:28px;width:716px">
+<div class="console"><p class="clabel t-cyan-l">▶ Na tela do celular</p><p class="cout">Olá, Humaitá!</p></div>
+<div class="card bl-cyan"><p class="h3">Como ler</p><p class="sub"><b>View</b> é uma caixa que agrupa o que aparece na tela.</p><p class="sub"><b>Text</b> guarda todo texto do app.</p><p class="sub"><b>App</b> é uma função que devolve a tela.</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">22</p></div>
+
+</section>
+
+<section id="expo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-expo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-expo)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · Expo</p><h2 class="title">React Native é o motor. Expo é o carro pronto.</h2></div>
+<div style="display:flex;gap:32px;align-items:stretch">
+<div class="card bl-cyan" style="width:392px"><p class="h3">Snack</p><p class="sub">Editor no navegador. Programa sem instalar nada.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">snack.expo.dev</p></div>
+<div class="card bl-cyan" style="width:392px"><p class="h3">Expo Go</p><p class="sub">App no celular que abre o projeto pelo QR code.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">expo.dev/go</p></div>
+<div class="card bl-ink" style="width:392px"><p class="h3">Bibliotecas</p><p class="sub">Câmera, GPS e vibração com poucas linhas.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">expo-location</p></div>
+<div class="card bl-ink" style="width:392px"><p class="h3">EAS</p><p class="sub">Gera o APK na nuvem, sem pesar o computador.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">eas build</p></div>
+</div>
+<div style="display:flex;align-items:center;gap:28px;margin-top:36px">
+<img src="img/logo-react-native.png" alt="Logo do React Native" style="width:104px;height:102px;object-fit:contain;background:#FFFFFF;padding:6px;border:2px solid #2E2E2E">
+<p class="txt" style="font-weight:700">+</p>
+<img src="img/logo-expo.png" alt="Logo do Expo" style="width:284px;height:102px;object-fit:contain;background:#FFFFFF;padding:8px;border:2px solid #2E2E2E">
+<p class="sub">No 1º bimestre, vamos usar o Snack e o Expo Go.</p>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">23</p></div>
+
+</section>
+
+<section id="quem-usa">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-quem-usa"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-quem-usa)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · mercado</p><h2 class="title">Quem usa isso de verdade?</h2></div>
+<div style="display:flex;gap:80px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px;width:620px">
+<p class="bnum t-cyan">44,7%</p>
+<p class="txt">dos programadores da pesquisa do Stack Overflow de 2025 usam React, a base do React Native.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;width:964px">
+<div class="card bl-ink" style="flex-direction:row;align-items:center;gap:28px;padding:22px 28px"><img src="img/logo-shopify.png" alt="Logo da Shopify" style="width:240px;height:90px;object-fit:contain;background:#FFFFFF;padding:10px;border:2px solid #2E2E2E;flex:none"><p class="sub">Todos os apps de celular da empresa são feitos com React Native.</p></div>
+<div class="card bl-ink" style="flex-direction:row;align-items:center;gap:28px;padding:22px 28px"><img src="img/logo-meta.png" alt="Logo da Meta" style="width:240px;height:90px;object-fit:contain;background:#FFFFFF;padding:10px;border:2px solid #2E2E2E;flex:none"><p class="sub">Partes do Facebook, como o Marketplace, e o Instagram Shopping.</p></div>
+<div class="card bl-ink" style="flex-direction:row;align-items:center;gap:28px;padding:22px 28px"><img src="img/logo-microsoft.png" alt="Logo da Microsoft" style="width:240px;height:90px;object-fit:contain;background:#FFFFFF;padding:10px;border:2px solid #2E2E2E;flex:none"><p class="sub">Apps do Office para celular.</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">24</p></div>
+
+</section>
+
+<section id="mito">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-mito"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-mito)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias</p><h2 class="title">Dinâmica 03 · Mito ou verdade?</h2></div>
+<p class="sub" style="margin-bottom:28px">Mão levantada: verdade. Braços cruzados: mito.</p><div style="display:flex;flex-direction:column;width:1664px"><div class="mrow"><div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="txt">Todo app de Android é feito em Java.</p></div><p class="txt" style="font-weight:700">?</p></div><div class="mrow"><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="txt">O Android tem código aberto.</p></div><p class="txt" style="font-weight:700">?</p></div><div class="mrow"><div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="txt">Um mesmo código pode virar app de Android e de iPhone.</p></div><p class="txt" style="font-weight:700">?</p></div><div class="mrow"><div class="nrow"><div class="badge bg-cyan"><p class="bn">4</p></div><p class="txt">Para criar um app, é preciso um computador muito potente.</p></div><p class="txt" style="font-weight:700">?</p></div><div class="mrow"><div class="nrow"><div class="badge bg-cyan"><p class="bn">5</p></div><p class="txt">Para publicar na App Store do jeito oficial, é preciso um Mac.</p></div><p class="txt" style="font-weight:700">?</p></div><div class="mrow"><div class="nrow"><div class="badge bg-cyan"><p class="bn">6</p></div><p class="txt">O jogo da cobrinha já foi um “app” de celular.</p></div><p class="txt" style="font-weight:700">?</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">25</p></div>
+
+</section>
+
+<section id="mito-resp1">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-mito-resp1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-mito-resp1)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · respostas</p><h2 class="title">Mito ou verdade? Respostas (1 a 3)</h2></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:1664px"><div class="card bl-orange" style="padding:22px 30px;gap:8px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">1</p></div><p class="ans ans-m">Mito</p><p class="txt">Todo app de Android é feito em Java.</p></div><p class="sub">Hoje a linguagem oficial do Android é Kotlin, e muitos apps são feitos com React Native ou Flutter.</p></div><div class="card bl-cyan" style="padding:22px 30px;gap:8px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">2</p></div><p class="ans ans-v">Verdade</p><p class="txt">O Android tem código aberto.</p></div><p class="sub">Qualquer fabricante pode usar e modificar o Android.</p></div><div class="card bl-cyan" style="padding:22px 30px;gap:8px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">3</p></div><p class="ans ans-v">Verdade</p><p class="txt">Um mesmo código pode virar app de Android e de iPhone.</p></div><p class="sub">É o que fazem os frameworks multiplataforma, como o React Native.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">26</p></div>
+
+</section>
+
+<section id="mito-resp2">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-mito-resp2"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-mito-resp2)"/></svg>
+<div class="head"><p class="kicker t-cyan">Tecnologias · respostas</p><h2 class="title">Mito ou verdade? Respostas (4 a 6)</h2></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:1664px"><div class="card bl-orange" style="padding:22px 30px;gap:8px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">4</p></div><p class="ans ans-m">Mito</p><p class="txt">Para criar um app, é preciso um computador muito potente.</p></div><p class="sub">Com o Snack, dá para programar no navegador. O app roda no celular.</p></div><div class="card bl-cyan" style="padding:22px 30px;gap:8px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">5</p></div><p class="ans ans-v">Verdade</p><p class="txt">Para publicar na App Store do jeito oficial, é preciso um Mac.</p></div><p class="sub">O Xcode, ferramenta oficial da Apple, só roda no Mac. O EAS da Expo gera o app na nuvem.</p></div><div class="card bl-cyan" style="padding:22px 30px;gap:8px"><div class="nrow"><div class="badge bg-cyan"><p class="bn">6</p></div><p class="ans ans-v">Verdade</p><p class="txt">O jogo da cobrinha já foi um “app” de celular.</p></div><p class="sub">O Snake veio instalado no Nokia 6110, em 1997.</p></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-cyan">27</p></div>
+
+</section>
+
+<section id="sec4" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-sec4"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-sec4)"/></svg>
+<p class="kicker tl-green">Parte 04</p>
+<p class="wordmark tl-green">expo start</p>
+<h2 class="div-title">Ao vivo</h2>
+<p class="div-sub">Do código para o celular, em tempo real.</p>
+
+</section>
+
+<section id="demo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-demo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-demo)"/></svg>
+<div class="head"><p class="kicker t-green">Ao vivo · demonstração</p><h2 class="title">Do Snack para o celular</h2></div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:30px;width:900px">
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">1</p></div><p class="txt">Abro o Snack no projetor: snack.expo.dev.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">2</p></div><p class="txt">Leio o QR code com o Expo Go no meu celular.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">3</p></div><p class="txt">Troco o texto e salvo: o celular atualiza sozinho.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">4</p></div><p class="txt">Vocês escolhem um nome e uma cor para o app.</p></div>
+</div>
+<div class="console" style="width:708px"><p class="clabel t-green">▶ Na tela do celular</p><p class="cout">Olá, Humaitá!</p><p class="cout">Feito pela turma do 3º ano</p><p class="cok">atualizado em tempo real</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-green">29</p></div>
+
+</section>
+
+<section id="java-rn">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-java-rn"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-java-rn)"/></svg>
+<div class="head"><p class="kicker t-green">Do Java para o React Native</p><h2 class="title">O que muda e o que é igual</h2></div>
+<p class="sub" style="margin-top:-12px;margin-bottom:24px">Você já sabe programar. Muda o jeito de escrever e de mostrar na tela.</p>
+<div class="tbl" style="width:1664px"><div class="tr bg-green"><div class="tc" style="width:360px"><p class="tx-h">Você quer</p></div><div class="tc" style="width:560px"><p class="tx-h">No Java (console)</p></div><div class="tc" style="width:744px"><p class="tx-h">No React Native (Snack)</p></div></div><div class="tr base"><div class="tc" style="width:360px"><p class="sub">Trazer ferramentas</p></div><div class="tc" style="width:560px"><p class="sub">import java.util.Scanner;</p></div><div class="tc" style="width:744px"><p class="sub">import { Text } from 'react-native';</p></div></div><div class="tr alt"><div class="tc" style="width:360px"><p class="sub">Iniciar o programa</p></div><div class="tc" style="width:560px"><p class="sub">public static void main(...)</p></div><div class="tc" style="width:744px"><p class="sub">export default function App()</p></div></div><div class="tr base"><div class="tc" style="width:360px"><p class="sub">Criar variáveis</p></div><div class="tc" style="width:560px"><p class="sub">int idade = 17;<br>String nome = "Ana";</p></div><div class="tc" style="width:744px"><p class="sub">let idade = 17;<br>const nome = 'Ana';</p></div></div><div class="tr alt"><div class="tc" style="width:360px"><p class="sub">Testar no console</p></div><div class="tc" style="width:560px"><p class="sub">System.out.println(idade);</p></div><div class="tc" style="width:744px"><p class="sub">console.log(idade); → aba LOGS</p></div></div><div class="tr base"><div class="tc" style="width:360px"><p class="sub">Mostrar na tela</p></div><div class="tc" style="width:560px"><p class="sub">Tudo sai no console</p></div><div class="tc" style="width:744px"><p class="sub">&lt;Text&gt;{idade}&lt;/Text&gt; no return</p></div></div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-green">30</p></div>
+
+</section>
+
+<section id="regra">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-regra"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-regra)"/></svg>
+<div class="head"><p class="kicker t-green">Estrutura do App</p><h2 class="title">A Regra de Ouro</h2></div>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div class="editor" style="width:1000px"><div class="ebar"><div class="light" style="background:#C96A5A"></div><div class="light" style="background:#D9C85A"></div><div class="light" style="background:#8FB25A"></div><p class="fname">App.js</p></div><div class="ebody"><p class="ln"><span class="kw">import</span> { Text, View } <span class="kw">from</span> <span class="st">'react-native'</span>;</p><p class="ln"><span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> App() {</p><p class="ln">&nbsp;&nbsp;<span class="kw">const</span> nome = <span class="st">'Ana'</span>;</p><p class="ln">&nbsp;&nbsp;<span class="kw">let</span> idade = <span class="nu">17</span>;</p><p class="ln">&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(idade);</p><p class="ln">&nbsp;&nbsp;<span class="kw">return</span> (</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">View</span> style={{ padding: <span class="nu">40</span> }}&gt;</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;</span><span class="va">Text</span>&gt;{<span class="st">`${nome}: ${idade} anos`</span>}<span class="pu">&lt;/</span><span class="va">Text</span>&gt;</p><p class="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span class="pu">&lt;/</span><span class="va">View</span>&gt;</p><p class="ln">&nbsp;&nbsp;);</p><p class="ln">}</p></div></div>
+<div style="display:flex;flex-direction:column;gap:28px;width:616px">
+<div class="card bl-cyan" style=""><p class="h3">Antes do return = cérebro</p><p class="sub">Variáveis, contas e if/else, igual no Java. O usuário não vê.</p></div>
+<div class="card bl-green" style=""><p class="h3">Dentro do return = tela</p><p class="sub">O que o celular desenha. Aqui aparece: Ana: 17 anos.</p></div>
+</div></div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-green">31</p></div>
+
+</section>
+
+<section id="resumo">
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-resumo"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-resumo)"/></svg>
+<div class="head"><p class="kicker t-green">Aula 01 · resumo</p><h2 class="title">O que levamos de hoje</h2></div>
+<div style="display:flex;gap:32px;align-items:stretch">
+<div class="card bl-violet" style="width:392px"><p class="h3">A disciplina</p><p class="sub">Duas provas escritas por bimestre e média simples.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">(n1 + n2) / 2</p></div>
+<div class="card bl-orange" style="width:392px"><p class="h3">A história</p><p class="sub">Do tijolão de 1983 ao celular com IA de 2026.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">1973 → 2026</p></div>
+<div class="card bl-cyan" style="width:392px"><p class="h3">Multiplataforma</p><p class="sub">Um código só para Android e iPhone.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">React Native</p></div>
+<div class="card bl-green" style="width:392px"><p class="h3">Expo</p><p class="sub">Leva o app do computador para o celular.</p><div class="spacer"></div><p class="chip-code" style="align-self:flex-start">Snack · Expo Go</p></div>
+</div>
+<div class="foot"><p class="foot-l">Programação Mobile · React Native · Aula 01</p><p class="foot-n t-green">32</p></div>
+
+</section>
+
+<section id="proxima" class="dark div">
+<div class="tape" style="left:1380px;top:120px;width:300px"></div><div class="tape tape-r" style="left:1520px;top:860px;width:260px"></div><div class="tape" style="left:96px;top:930px;width:200px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-proxima"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-proxima)"/></svg>
+<p class="kicker tl-green">Para a Aula 02</p>
+<h2 class="div-title">Traga o celular pronto</h2>
+<div style="display:flex;flex-direction:column;gap:24px;margin-top:24px;width:1400px">
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">1</p></div><p class="div-sub" style="color:#FFFFFF">Android ou iPhone: instale o Expo Go pelo link do grupo da turma.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">2</p></div><p class="div-sub" style="color:#FFFFFF">Todos: celular carregado e com espaço livre.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">3</p></div><p class="div-sub" style="color:#FFFFFF">iPhone: crie uma conta Expo grátis em expo.dev/signup.</p></div>
+<div class="nrow"><div class="badge bg-green"><p class="bn-d">4</p></div><p class="div-sub" style="color:#FFFFFF">Sem celular? Avise o professor para formar as duplas.</p></div>
+</div>
+
+</section>
+
+<section id="obrigado" class="dark cv">
+<div class="paper" style="left:1260px;top:230px;width:540px;height:600px"><p class="paper-code">&lt;Text&gt;</p><p class="paper-code">&nbsp;&nbsp;Até a próxima!</p><p class="paper-code">&lt;/Text&gt;</p><p class="paper-num">:)</p></div>
+<div class="tape" style="left:1400px;top:196px;width:260px"></div>
+<svg aria-label="Textura de papel" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><filter id="gr-obrigado"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.30 0"/></filter><rect width="1920" height="1080" filter="url(#gr-obrigado)"/></svg>
+<div style="display:flex;flex-direction:column;gap:24px;width:1100px">
+<h2 class="cv-title" style="font-size:150px">Obrigado!</h2>
+<p class="cv-sub">Dúvidas?</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+<p class="cv-name">Prof. Pedro Vinicius Rodrigues Dias</p>
+<p class="cv-meta">pedro.dias@ifam.edu.br · IFAM Campus Humaitá · 2027</p>
+</div>
+</div>
+
+</section>
+
+</div></div>
+<div class="v-prog" aria-hidden="true"><i id="v-prog"></i></div>
+<nav class="v-barra" aria-label="Navegação dos slides">
+  <button class="v-btn" type="button" id="v-ant" aria-label="Slide anterior"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><polyline points="11 6 5 12 11 18"/></svg></button>
+  <p class="v-cont" id="v-cont" aria-live="polite">1 / 34</p>
+  <button class="v-btn v-btn-p" type="button" id="v-prox" aria-label="Próximo slide"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg></button>
+  <button class="v-btn v-txt" type="button" id="v-ver-grade" aria-label="Ver todos os slides" title="Todos os slides (G)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Todos</span></button>
+</nav>
+<div class="v-grade" id="v-grade" hidden>
+  <div class="v-grade-topo"><p>Todos os slides</p><button class="v-btn" type="button" id="v-fecha-grade" aria-label="Fechar">✕</button></div>
+  <div class="v-grade-lista" id="v-grade-lista"></div>
+</div>
+<p class="v-girar" id="v-girar">Gire o celular para ver os slides maiores.</p>
+<script>window.DECK = {"secoes": [{"n": 1, "nome": "Capa, acolhida, objetivos e dinâmica dos 3 apps"}, {"n": 5, "nome": "Parte 01: a disciplina, a avaliação e os combinados"}, {"n": 13, "nome": "Parte 02: a história do celular e a dinâmica da linha do tempo"}, {"n": 18, "nome": "Parte 03: as tecnologias e o jogo de mito ou verdade"}, {"n": 28, "nome": "Parte 04: demonstração ao vivo, estrutura do código e encerramento"}], "titulos": ["O que é programação mobile", "Prazer revê-los!", "O que vamos fazer hoje", "Dinâmica 01 · Meu celular em 3 apps", "A disciplina", "Programação para Dispositivos Móveis", "Ementa e objetivos", "Conteúdo programático", "Bibliografia básica", "O caminho do ano", "Como vai ser a nota", "Celular na aula: só para programar", "A história do celular", "Dinâmica 02 · Quem acerta a ordem?", "Do tijolão à cobrinha", "Do iPhone à inteligência artificial", "De 1G a 5G: o que cada geração trouxe", "As tecnologias", "Android x iOS", "Um app, três caminhos", "Por que não o Android Studio?", "Um código, dois celulares", "React Native é o motor. Expo é o carro pronto.", "Quem usa isso de verdade?", "Dinâmica 03 · Mito ou verdade?", "Mito ou verdade? Respostas (1 a 3)", "Mito ou verdade? Respostas (4 a 6)", "Ao vivo", "Do Snack para o celular", "O que muda e o que é igual", "A Regra de Ouro", "O que levamos de hoje", "Traga o celular pronto", "Obrigado!"]};</script>
+<script src="../../assets/slides.js"></script>
+
+</body>
+</html>
